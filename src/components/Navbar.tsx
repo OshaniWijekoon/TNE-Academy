@@ -196,7 +196,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
               <span className="hidden md:inline">{item.label}</span>
               <span className="md:hidden">{item.mobileLabel}</span>
               {showLock && !active && (
-                <Lock className="hidden sm:inline w-3 h-3 text-[#9CA3AF]" aria-hidden="true" />
+                <Lock className="hidden sm:inline w-3 h-3 text-white/55" aria-hidden="true" />
               )}
             </Link>
           );
@@ -204,7 +204,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
 
         <span
           aria-hidden="true"
-          className="h-7 w-[1.5px] bg-[#111827]/12 mx-0.5 sm:mx-1 shrink-0 rounded-full"
+          className="h-7 w-[1.5px] bg-white/25 mx-0.5 sm:mx-1 shrink-0 rounded-full"
         />
 
         <Link
