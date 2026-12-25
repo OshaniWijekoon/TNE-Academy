@@ -35,11 +35,73 @@ export function getStorageMode(): StorageMode {
 }
 
 function authHeaders(serviceRoleKey: string, extra?: Record<string, string>) {
-  return {
+  const headers: Record<string, string> = {
     apikey: serviceRoleKey,
-    Authorization: `Bearer ${serviceRoleKey}`,
     ...extra,
   };
+  // Supabase's new sb_secret_... keys are non-JWT keys authenticated via `apikey`.
+  // Legacy service_role JWT keys require `Authorization: Bearer <key>`.
+  if (!serviceRoleKey.startsWith("sb_secret_")) {
+    headers.Authorization = `Bearer ${serviceRoleKey}`;
+  }
+  return headers;
+}
+
+export interface SupabaseHealthResult {
+  ok: boolean;
+  tables: {
+    academy_state: boolean;
+    quiz_submissions: boolean;
+    users: boolean;
+  };
+  hint?: string;
+}
+
+export async function supabaseHealthCheck(): Promise<SupabaseHealthResult> {
+  const cfg = requireConfig();
+  const checkTable = async (name: string): Promise<{ ok: boolean; status: number; body: string }> => {
+    try {
+      const res = await fetch(`${cfg.url}/rest/v1/${name}?select=id&limit=1`, {
+        method: "GET",
+        headers: authHeaders(cfg.serviceRoleKey, { Accept: "application/json" }),
+        cache: "no-store",
+      });
+      const body = res.ok ? "" : await res.text().catch(() => "");
+      return { ok: res.ok, status: res.status, body };
+    } catch (err) {
+      return { ok: false, status: 0, body: err instanceof Error ? err.message : String(err) };
+    }
+  };
+
+  const [academy, quizzes, users] = await Promise.all([
+    checkTable("academy_state"),
+    checkTable("quiz_submissions"),
+    checkTable("users"),
+  ]);
+
+  const tables = {
+    academy_state: academy.ok,
+    quiz_submissions: quizzes.ok,
+    users: users.ok,
+  };
+
+  const ok = tables.academy_state && tables.quiz_submissions && tables.users;
+  let hint: string | undefined;
+  if (!ok) {
+    const statuses = [academy.status, quizzes.status, users.status];
+    if (statuses.includes(401) || statuses.includes(403)) {
+      hint =
+        "Supabase rejected SUPABASE_SERVICE_ROLE_KEY. Copy the secret / service_role key from Project Settings -> API Keys and redeploy.";
+    } else if (!tables.users && tables.academy_state && tables.quiz_submissions) {
+      hint =
+        "The 'users' table is missing. Run the public.users SQL block from supabase/schema.sql in Supabase SQL Editor.";
+    } else if (!tables.academy_state || !tables.quiz_submissions || !tables.users) {
+      hint =
+        "One or more tables are missing. Run the full supabase/schema.sql script in Supabase SQL Editor.";
+    }
+  }
+
+  return { ok, tables, hint };
 }
 
 function encodeStoragePath(storagePath: string): string {

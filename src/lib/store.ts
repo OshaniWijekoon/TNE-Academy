@@ -90,14 +90,21 @@ export async function readAcademyData(): Promise<AcademyData> {
     const [state, quizSubmissions, rawUsers] = await Promise.all([
       supabaseFetchState(),
       supabaseListQuizSubmissions(200),
-      supabaseListUsers(),
+      supabaseListUsers().catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        // Allow public Home page to stay online if users table hasn't been created yet
+        if (msg.includes("404") || msg.includes("PGRST205") || msg.includes("42P01")) {
+          return [] as UserAccount[];
+        }
+        throw err;
+      }),
     ]);
 
     let users = rawUsers;
     if (!users.some((u) => u.role === "teacher")) {
       const defaultTeacher = createDefaultTeacherAccount();
       await supabaseInsertUser(defaultTeacher).catch(() => undefined);
-      users = await supabaseListUsers();
+      users = await supabaseListUsers().catch(() => [defaultTeacher]);
       if (!users.some((u) => u.role === "teacher")) {
         users = [defaultTeacher, ...users];
       }
@@ -121,6 +128,40 @@ export async function readAcademyData(): Promise<AcademyData> {
   }
 
   return readLocalAcademyData();
+}
+
+export function formatBackendError(err: unknown): string {
+  const raw = err instanceof Error ? err.message : String(err);
+  const lower = raw.toLowerCase();
+
+  if (raw.includes("Supabase environment variables are not configured")) {
+    return raw;
+  }
+  if (
+    (lower.includes("pgrst205") || lower.includes("42p01") || lower.includes("could not find the table")) &&
+    lower.includes("users")
+  ) {
+    return "The 'users' table is missing in Supabase. Open Supabase → SQL Editor and run the public.users SQL from supabase/schema.sql.";
+  }
+  if (
+    lower.includes("pgrst205") ||
+    lower.includes("42p01") ||
+    lower.includes("could not find the table")
+  ) {
+    return "Database tables are missing in Supabase. Open Supabase → SQL Editor and run supabase/schema.sql.";
+  }
+  if (
+    raw.includes("(401)") ||
+    raw.includes("(403)") ||
+    lower.includes("invalid api key") ||
+    lower.includes("jwt")
+  ) {
+    return "Supabase rejected the API key. Double-check SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables (and redeploy after saving).";
+  }
+  if (lower.includes("fetch failed")) {
+    return "Could not connect to Supabase. Verify NEXT_PUBLIC_SUPABASE_URL in Vercel Environment Variables and redeploy.";
+  }
+  return raw || "Something went wrong on the server. Please try again.";
 }
 
 export function stripPrivateFields(data: AcademyData): PublicAcademyData {

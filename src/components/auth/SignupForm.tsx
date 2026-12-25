@@ -65,13 +65,22 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
           rememberMe,
         }),
       });
-      const json = (await res.json()) as {
+      const rawText = await res.text();
+      let json: {
         ok?: boolean;
         error?: string;
         user?: { role: UserRole; gradeId?: number };
-      };
+      } = {};
+      try {
+        json = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        // Non-JSON server response
+      }
       if (!res.ok || !json.user) {
-        setError(json.error || "Could not create account. Please try again.");
+        setError(
+          json.error ||
+            `Server error (HTTP ${res.status}). Please check your database setup or try again.`
+        );
         return;
       }
 

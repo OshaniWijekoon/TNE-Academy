@@ -41,13 +41,22 @@ export default function LoginForm({ initialRole = "student", nextPath }: LoginFo
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, rememberMe }),
       });
-      const json = (await res.json()) as {
+      const rawText = await res.text();
+      let json: {
         ok?: boolean;
         error?: string;
         user?: { role: UserRole; gradeId?: number };
-      };
+      } = {};
+      try {
+        json = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        // Non-JSON server response
+      }
       if (!res.ok || !json.user) {
-        setError(json.error || "Sign in failed. Please check your details.");
+        setError(
+          json.error ||
+            `Server error (HTTP ${res.status}). Please check your database setup or try again.`
+        );
         return;
       }
 

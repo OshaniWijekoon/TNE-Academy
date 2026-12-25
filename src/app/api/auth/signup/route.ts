@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import { createUserSessionCookie, verifyPin } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
-import { createUserAccount, findUserByEmail, readAcademyData } from "@/lib/store";
+import {
+  createUserAccount,
+  findUserByEmail,
+  formatBackendError,
+  readAcademyData,
+} from "@/lib/store";
 import type { SessionUser, UserAccount, UserRole } from "@/lib/types";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -49,56 +54,63 @@ export async function POST(request: Request) {
     );
   }
 
-  let gradeId: number | undefined;
-  if (role === "student") {
-    const parsedGrade = Number(payload.gradeId);
-    if (!Number.isInteger(parsedGrade) || parsedGrade < 1 || parsedGrade > 11) {
-      return NextResponse.json(
-        { error: "Please choose your grade (Grade 1 to Grade 11)." },
-        { status: 400 }
-      );
+  try {
+    let gradeId: number | undefined;
+    if (role === "student") {
+      const parsedGrade = Number(payload.gradeId);
+      if (!Number.isInteger(parsedGrade) || parsedGrade < 1 || parsedGrade > 11) {
+        return NextResponse.json(
+          { error: "Please choose your grade (Grade 1 to Grade 11)." },
+          { status: 400 }
+        );
+      }
+      gradeId = parsedGrade;
+    } else {
+      const teacherCode = String(payload.teacherCode ?? "").trim();
+      const academy = await readAcademyData();
+      if (!teacherCode || !verifyPin(teacherCode, academy.teacherPin)) {
+        return NextResponse.json(
+          { error: "Incorrect Teacher Access Code. Ask the academy admin for the code." },
+          { status: 403 }
+        );
+      }
     }
-    gradeId = parsedGrade;
-  } else {
-    const teacherCode = String(payload.teacherCode ?? "").trim();
-    const academy = await readAcademyData();
-    if (!teacherCode || !verifyPin(teacherCode, academy.teacherPin)) {
-      return NextResponse.json(
-        { error: "Incorrect Teacher Access Code. Ask the academy admin for the code." },
-        { status: 403 }
-      );
-    }
-  }
 
-  const existing = await findUserByEmail(email);
-  if (existing) {
+    const existing = await findUserByEmail(email);
+    if (existing) {
+      return NextResponse.json(
+        { error: "An account with this email already exists. Please sign in instead." },
+        { status: 409 }
+      );
+    }
+
+    const newUser: UserAccount = {
+      id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      role,
+      fullName,
+      email,
+      passwordHash: hashPassword(password),
+      gradeId,
+      createdAt: new Date().toISOString(),
+    };
+
+    await createUserAccount(newUser);
+
+    const sessionUser: SessionUser = {
+      userId: newUser.id,
+      role: newUser.role,
+      fullName: newUser.fullName,
+      email: newUser.email,
+      gradeId: newUser.gradeId,
+    };
+
+    const response = NextResponse.json({ ok: true, user: sessionUser }, { status: 201 });
+    response.cookies.set(createUserSessionCookie(sessionUser, rememberMe));
+    return response;
+  } catch (err) {
     return NextResponse.json(
-      { error: "An account with this email already exists. Please sign in instead." },
-      { status: 409 }
+      { error: formatBackendError(err) },
+      { status: 503 }
     );
   }
-
-  const newUser: UserAccount = {
-    id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    role,
-    fullName,
-    email,
-    passwordHash: hashPassword(password),
-    gradeId,
-    createdAt: new Date().toISOString(),
-  };
-
-  await createUserAccount(newUser);
-
-  const sessionUser: SessionUser = {
-    userId: newUser.id,
-    role: newUser.role,
-    fullName: newUser.fullName,
-    email: newUser.email,
-    gradeId: newUser.gradeId,
-  };
-
-  const response = NextResponse.json({ ok: true, user: sessionUser }, { status: 201 });
-  response.cookies.set(createUserSessionCookie(sessionUser, rememberMe));
-  return response;
 }

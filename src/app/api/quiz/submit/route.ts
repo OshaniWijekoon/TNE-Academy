@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentSession } from "@/lib/auth";
-import { appendQuizSubmission } from "@/lib/store";
+import { appendQuizSubmission, formatBackendError } from "@/lib/store";
 import type { QuizSubmission } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -53,7 +53,13 @@ export async function POST(request: Request) {
     submittedAt: new Date().toISOString(),
   };
 
-  await appendQuizSubmission(submission);
-
-  return NextResponse.json({ ok: true, submission });
+  try {
+    await appendQuizSubmission(submission);
+    return NextResponse.json({ ok: true, submission });
+  } catch (err) {
+    return NextResponse.json(
+      { error: formatBackendError(err) },
+      { status: 503 }
+    );
+  }
 }

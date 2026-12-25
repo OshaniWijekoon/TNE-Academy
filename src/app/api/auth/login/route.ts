@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createUserSessionCookie } from "@/lib/auth";
 import { verifyPassword } from "@/lib/password";
-import { findUserByEmail } from "@/lib/store";
+import { findUserByEmail, formatBackendError } from "@/lib/store";
 import type { SessionUser } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -29,23 +29,30 @@ export async function POST(request: Request) {
     );
   }
 
-  const user = await findUserByEmail(email);
-  if (!user || !verifyPassword(password, user.passwordHash)) {
+  try {
+    const user = await findUserByEmail(email);
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+      return NextResponse.json(
+        { error: "Incorrect email or password. Please try again." },
+        { status: 401 }
+      );
+    }
+
+    const sessionUser: SessionUser = {
+      userId: user.id,
+      role: user.role,
+      fullName: user.fullName,
+      email: user.email,
+      gradeId: user.gradeId,
+    };
+
+    const response = NextResponse.json({ ok: true, user: sessionUser });
+    response.cookies.set(createUserSessionCookie(sessionUser, rememberMe));
+    return response;
+  } catch (err) {
     return NextResponse.json(
-      { error: "Incorrect email or password. Please try again." },
-      { status: 401 }
+      { error: formatBackendError(err) },
+      { status: 503 }
     );
   }
-
-  const sessionUser: SessionUser = {
-    userId: user.id,
-    role: user.role,
-    fullName: user.fullName,
-    email: user.email,
-    gradeId: user.gradeId,
-  };
-
-  const response = NextResponse.json({ ok: true, user: sessionUser });
-  response.cookies.set(createUserSessionCookie(sessionUser, rememberMe));
-  return response;
 }
