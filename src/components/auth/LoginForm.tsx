@@ -12,7 +12,6 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import type { UserRole } from "@/lib/types";
 
@@ -91,7 +90,7 @@ export default function LoginForm({ initialRole = "student", nextPath }: LoginFo
           <div className="absolute inset-0 bg-gradient-to-t from-[#7F1D1D]/90 via-[#991B1B]/25 to-transparent" />
 
           <div className="absolute top-5 left-5 inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full bg-white/95 border-2 border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
             TNE Academy · Grades 1–11
           </div>
 

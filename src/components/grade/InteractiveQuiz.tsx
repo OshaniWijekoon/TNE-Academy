@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, ExternalLink, RotateCcw, Sparkles, XCircle } from "lucide-react";
+import { CheckCircle2, ClipboardCheck, ExternalLink, RotateCcw, XCircle } from "lucide-react";
 import type { QuizQuestion } from "@/lib/types";
 
 interface InteractiveQuizProps {
@@ -112,7 +112,7 @@ export default function InteractiveQuiz({
               onClick={() => setStarted(true)}
               className="tne-btn-primary text-[14px]"
             >
-              <Sparkles className="w-4 h-4" aria-hidden="true" />
+              <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
               Start Grade {gradeId} Quiz · Instant Score
             </button>
 

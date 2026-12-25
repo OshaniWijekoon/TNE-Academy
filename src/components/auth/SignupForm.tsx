@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Award,
   BookOpen,
   CheckCircle2,
   Eye,
@@ -14,7 +15,6 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  Sparkles,
   User,
 } from "lucide-react";
 import type { UserRole } from "@/lib/types";
@@ -103,7 +103,7 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
       <div className="lg:col-span-5 bg-gradient-to-b from-[#DC2626] to-[#991B1B] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3.5 h-7 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold tracking-wide shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
             JOIN TNE ACADEMY
           </span>
           <h2 className="mt-4 text-[26px] font-black leading-tight">
@@ -139,7 +139,7 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
           </li>
           <li className="flex items-center gap-2.5">
             <span className="w-7 h-7 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4 text-white" aria-hidden="true" />
+              <Award className="w-4 h-4 text-white" aria-hidden="true" />
             </span>
             Auto-Graded English Quizzes
           </li>
@@ -398,7 +398,6 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
             disabled={loading}
             className="tne-btn-primary tne-btn-lg w-full"
           >
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
             {loading ? "Creating your account..." : "Create My Account"}
           </button>
         </form>

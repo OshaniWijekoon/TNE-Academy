@@ -8,6 +8,20 @@ interface SupabaseConfig {
   bucket: string;
 }
 
+export function getEnvDiagnostics(): { hasUrl: boolean; hasKey: boolean } {
+  const url = (
+    process.env.SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    ""
+  ).trim();
+  const key = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    ""
+  ).trim();
+  return { hasUrl: Boolean(url), hasKey: Boolean(key) };
+}
+
 export function getSupabaseConfig(): SupabaseConfig | null {
   const url = (
     process.env.SUPABASE_URL ||
@@ -16,7 +30,11 @@ export function getSupabaseConfig(): SupabaseConfig | null {
   )
     .trim()
     .replace(/\/+$/, "");
-  const serviceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  const serviceRoleKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    ""
+  ).trim();
   const bucket = (process.env.SUPABASE_STORAGE_BUCKET || "tne-uploads").trim();
 
   if (!url || !serviceRoleKey) {

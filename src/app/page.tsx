@@ -7,7 +7,6 @@ import {
   GraduationCap,
   Lock,
   MessageCircle,
-  Sparkles,
   UserPlus,
 } from "lucide-react";
 import CreativeBackdrop from "@/components/CreativeBackdrop";
@@ -46,7 +45,7 @@ export default async function HomePage() {
           {/* Left Hero Copy */}
           <MotionReveal variant="up" className="lg:col-span-6">
             <span className="inline-flex items-center gap-2 px-4 h-9 rounded-full bg-white border-2 border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold tracking-wide shadow-[0_3px_0_0_#FCA5A5]">
-              <Sparkles className="w-4 h-4 tne-twinkle" aria-hidden="true" />
+              <GraduationCap className="w-4 h-4" aria-hidden="true" />
               TNE · GRADES 1 – 11 ACADEMY HUB
             </span>
 
@@ -161,7 +160,7 @@ export default async function HomePage() {
           <MotionReveal variant="fade">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <p className="text-[13px] font-black text-[#B91C1C] tracking-wide inline-flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4" aria-hidden="true" />
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
                 ONE-TAP JUMP · PICK YOUR GRADE
               </p>
               {!session && (
@@ -283,7 +282,7 @@ export default async function HomePage() {
                     </Link>
                   ) : (
                     <Link href="/signup" className="tne-btn-white shrink-0 text-[14px]">
-                      <Sparkles className="w-4 h-4" aria-hidden="true" />
+                      <UserPlus className="w-4 h-4" aria-hidden="true" />
                       Join Free Today
                     </Link>
                   )}
@@ -352,7 +351,7 @@ export default async function HomePage() {
                 <div className="h-2.5 bg-gradient-to-r from-rose-400 to-[#B91C1C]" />
                 <div className="p-7">
                   <span className="inline-flex items-center gap-1.5 px-4 h-[30px] rounded-full bg-[#FEF2F2] text-[#B91C1C] text-[12px] font-extrabold border border-[#FECACA]">
-                    <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                     {SECTION_METAS.junior.badge}
                   </span>
                   <h3 className="mt-5 text-[24px] font-black text-[#111827]">

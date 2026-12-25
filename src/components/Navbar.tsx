@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Award,
   BookOpen,
   CalendarDays,
   GraduationCap,
@@ -11,7 +12,7 @@ import {
   Lock,
   LogIn,
   LogOut,
-  Sparkles,
+  UserPlus,
 } from "lucide-react";
 import type { SessionUser } from "@/lib/types";
 
@@ -44,7 +45,7 @@ const DOCK_ITEMS = [
     href: "/o-level",
     label: "O-Level",
     mobileLabel: "O/L",
-    icon: Sparkles,
+    icon: Award,
     protected: true,
     match: (p: string) => p === "/o-level" || /^\/grade\/1[01]$/.test(p),
   },
@@ -166,7 +167,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
                   href="/signup"
                   className="tne-btn-primary tne-btn-sm whitespace-nowrap hidden sm:inline-flex"
                 >
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
                   Join Free
                 </Link>
               </>

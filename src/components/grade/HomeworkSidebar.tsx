@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, MessageCircle, Sparkles } from "lucide-react";
+import { Check, ClipboardCheck, MessageCircle } from "lucide-react";
 import type { HomeworkTask } from "@/lib/types";
 
 interface HomeworkSidebarProps {
@@ -123,7 +123,7 @@ export default function HomeworkSidebar({
             onClick={handleStartQuiz}
             className="tne-btn-primary w-full text-[14px]"
           >
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
             Start Grade {gradeId} Quiz →
           </button>
 
