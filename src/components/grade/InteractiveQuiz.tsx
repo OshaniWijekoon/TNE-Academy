@@ -130,7 +130,7 @@ export default function InteractiveQuiz({
           </div>
         </div>
       ) : (
-        <div>
+        <div className="tne-accordion-open">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#FECACA]">
             <div>
               <span className="inline-flex items-center px-3 h-6 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold tracking-wide border border-[#FECACA]">
@@ -164,7 +164,7 @@ export default function InteractiveQuiz({
           </div>
 
           {submitted && (
-            <div className="mt-6 rounded-2xl bg-white border-2 border-[#FECACA] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="tne-accordion-open mt-6 rounded-2xl bg-white border-2 border-[#FECACA] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-[12px] font-extrabold text-[#B91C1C] uppercase tracking-wide">
                   Instant Result

@@ -480,7 +480,7 @@ export default function TeacherDashboard({
       {toast && (
         <div
           role="status"
-          className={`mt-5 rounded-2xl px-4 py-3 text-[13px] font-bold border-2 flex items-center gap-2 ${
+          className={`tne-accordion-open mt-5 rounded-2xl px-4 py-3 text-[13px] font-bold border-2 flex items-center gap-2 ${
             toast.kind === "ok"
               ? "bg-emerald-50 border-emerald-200 text-emerald-800"
               : "bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]"
@@ -502,7 +502,7 @@ export default function TeacherDashboard({
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-[18px] bg-white/95 border-2 border-[#EFE3E3] p-5 shadow-sm"
+            className="rounded-[18px] bg-white/95 border-2 border-[#EFE3E3] p-5 shadow-sm hover:-translate-y-1 hover:border-[#FECACA] transition-all"
           >
             <p className="text-[12px] font-bold text-[#6B7280]">{stat.label}</p>
             <p className="mt-1 text-[28px] font-black text-[#111827]">{stat.value}</p>
@@ -534,7 +534,7 @@ export default function TeacherDashboard({
 
       {/* Tab 1: Notice Board */}
       {activeTab === "notices" && (
-        <section className="mt-6 tne-card p-6 sm:p-8">
+        <section key="tab-notices" className="tne-accordion-open mt-6 tne-card p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <h2 className="text-[20px] font-black text-[#111827]">Home Notice Board</h2>
@@ -658,7 +658,7 @@ export default function TeacherDashboard({
 
       {/* Tab 2: Grade Files & Tasks */}
       {activeTab === "files" && (
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div key="tab-files" className="tne-accordion-open mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: Upload + Add Link + Drive + File List */}
           <div className="lg:col-span-7 space-y-6">
             {/* Upload File */}
@@ -948,7 +948,7 @@ export default function TeacherDashboard({
 
       {/* Tab 3: Quizzes & Results */}
       {activeTab === "quizzes" && (
-        <div className="mt-6 space-y-6">
+        <div key="tab-quizzes" className="tne-accordion-open mt-6 space-y-6">
           <div className="tne-card p-6 sm:p-8 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1218,7 +1218,7 @@ export default function TeacherDashboard({
 
       {/* Tab 4: Timetable & Contact */}
       {activeTab === "timetable" && (
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div key="tab-timetable" className="tne-accordion-open mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Timetable Editor */}
           <div className="lg:col-span-7 tne-card p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">

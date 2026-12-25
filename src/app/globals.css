@@ -60,7 +60,7 @@ body {
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 10px 30px -15px rgba(17, 24, 39, 0.1);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .tne-card-hover:hover {
@@ -71,6 +71,8 @@ body {
 
 /* Creative Student-Friendly 3D Tactile Buttons */
 .tne-btn-primary {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -88,6 +90,28 @@ body {
     0 12px 22px -8px rgba(185, 28, 28, 0.45);
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, filter 140ms ease;
   cursor: pointer;
+}
+
+.tne-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.tne-btn-primary:hover:not(:disabled)::after {
+  left: 140%;
 }
 
 .tne-btn-primary:hover:not(:disabled) {
@@ -211,18 +235,18 @@ body {
   color: #111827;
   font-weight: 800;
   box-shadow: 0 4px 0 0 #E5D4D4, 0 8px 16px -10px rgba(17, 24, 39, 0.14);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .tne-grade-btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.03);
   border-color: #F87171;
   color: #B91C1C;
-  box-shadow: 0 7px 0 0 #FCA5A5, 0 14px 22px -10px rgba(185, 28, 28, 0.22);
+  box-shadow: 0 7px 0 0 #FCA5A5, 0 14px 22px -10px rgba(185, 28, 28, 0.24);
 }
 
 .tne-grade-btn:active {
-  transform: translateY(3px);
+  transform: translateY(3px) scale(0.98);
   box-shadow: 0 1px 0 0 #FCA5A5;
 }
 
@@ -243,20 +267,20 @@ body {
     inset 0 2px 0 0 rgba(255, 255, 255, 0.28),
     0 4px 0 0 #7F1D1D,
     0 10px 18px -8px rgba(185, 28, 28, 0.42);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, filter 140ms ease;
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease, filter 160ms ease;
 }
 
 .tne-grade-btn-olevel:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.03);
   filter: brightness(1.05);
   box-shadow:
     inset 0 2px 0 0 rgba(255, 255, 255, 0.32),
     0 7px 0 0 #7F1D1D,
-    0 16px 24px -10px rgba(185, 28, 28, 0.5);
+    0 16px 24px -10px rgba(185, 28, 28, 0.52);
 }
 
 .tne-grade-btn-olevel:active {
-  transform: translateY(3px);
+  transform: translateY(3px) scale(0.98);
   box-shadow: 0 1px 0 0 #7F1D1D;
 }
 
@@ -272,12 +296,128 @@ body {
   font-size: 15px;
 }
 
+/* Floating Bottom-Center Frosted Glass Navigation Dock */
+.tne-glass-dock {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 20px 44px -12px rgba(185, 28, 28, 0.24),
+    0 6px 18px -6px rgba(17, 24, 39, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+.tne-glass-dock-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 44px;
+  padding: 0 0.85rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  color: #1F2937;
+  white-space: nowrap;
+  transition:
+    transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.tne-glass-dock-item:hover {
+  transform: translateY(-3px);
+  background: rgba(254, 242, 242, 0.92);
+  color: #B91C1C;
+  box-shadow: 0 6px 14px -8px rgba(185, 28, 28, 0.32);
+}
+
+.tne-glass-dock-item:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.tne-glass-dock-item-active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 44px;
+  padding: 0 0.95rem;
+  border-radius: 9999px;
+  font-weight: 900;
+  color: #FFFFFF;
+  white-space: nowrap;
+  background-image: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%);
+  border: 1.5px solid #991B1B;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 0 #7F1D1D,
+    0 10px 18px -6px rgba(185, 28, 28, 0.5);
+  transition: transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+}
+
+.tne-glass-dock-item-active:hover {
+  transform: translateY(-2px);
+}
+
+.tne-glass-dock-item-active:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #7F1D1D;
+}
+
+/* Smooth Page & Component Animations */
+@keyframes tne-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tne-page-enter {
+  animation: tne-page-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tne-dock-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 30px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.tne-dock-rise {
+  animation: tne-dock-rise 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms both;
+}
+
+@keyframes tne-underline-draw {
+  from {
+    stroke-dashoffset: 360;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tne-underline-draw path {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 0;
+  animation: tne-underline-draw 950ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+
 @keyframes tne-float {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-8px) rotate(2deg);
+    transform: translateY(-10px) rotate(2.5deg);
   }
 }
 
@@ -289,9 +429,127 @@ body {
   animation: tne-float 6.8s ease-in-out 1.4s infinite;
 }
 
+@keyframes tne-twinkle {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.92) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.14) rotate(12deg);
+  }
+}
+
+.tne-twinkle {
+  animation: tne-twinkle 3.8s ease-in-out infinite;
+}
+
+.tne-twinkle-delayed {
+  animation: tne-twinkle 4.6s ease-in-out 1.2s infinite;
+}
+
+@keyframes tne-blob-drift {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(16px, -12px) scale(1.06);
+  }
+}
+
+.tne-blob-drift {
+  animation: tne-blob-drift 11s ease-in-out infinite;
+}
+
+.tne-blob-drift-delayed {
+  animation: tne-blob-drift 13s ease-in-out 2.5s infinite reverse;
+}
+
+@keyframes tne-accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tne-accordion-open {
+  animation: tne-accordion-open 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tne-pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+}
+
+.tne-pulse-soft {
+  animation: tne-pulse-soft 2.6s ease-in-out infinite;
+}
+
+/* MotionReveal scroll transition */
+.tne-reveal {
+  transition:
+    opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.tne-reveal-hidden-up {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.tne-reveal-hidden-scale {
+  opacity: 0;
+  transform: scale(0.95) translateY(12px);
+}
+
+.tne-reveal-hidden-left {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+
+.tne-reveal-hidden-right {
+  opacity: 0;
+  transform: translateX(22px);
+}
+
+.tne-reveal-hidden-fade {
+  opacity: 0;
+}
+
+.tne-reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tne-float,
-  .tne-float-delayed {
-    animation: none;
+  .tne-float-delayed,
+  .tne-twinkle,
+  .tne-twinkle-delayed,
+  .tne-blob-drift,
+  .tne-blob-drift-delayed,
+  .tne-page-enter,
+  .tne-dock-rise,
+  .tne-accordion-open,
+  .tne-pulse-soft,
+  .tne-underline-draw path {
+    animation: none !important;
+  }
+
+  .tne-reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

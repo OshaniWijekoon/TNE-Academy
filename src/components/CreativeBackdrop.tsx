@@ -4,10 +4,10 @@ export default function CreativeBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Soft warm blobs */}
-      <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#FEE2E2]/55 blur-3xl" />
-      <div className="absolute top-12 -right-24 w-80 h-80 rounded-full bg-[#FEF3C7]/60 blur-3xl" />
-      <div className="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-[#FEE2E2]/40 blur-3xl" />
+      {/* Soft warm drifting blobs */}
+      <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#FEE2E2]/60 blur-3xl tne-blob-drift" />
+      <div className="absolute top-12 -right-24 w-80 h-80 rounded-full bg-[#FEF3C7]/65 blur-3xl tne-blob-drift-delayed" />
+      <div className="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-[#FEE2E2]/45 blur-3xl tne-blob-drift" />
 
       {/* Paper airplane + dashed trail (top-left) */}
       <svg
@@ -32,9 +32,9 @@ export default function CreativeBackdrop() {
         <path d="M90 31L110 10" stroke="currentColor" strokeWidth="2" />
       </svg>
 
-      {/* Four-point sparkles */}
+      {/* Twinkling four-point sparkles */}
       <svg
-        className="absolute top-20 right-[12%] w-8 h-8 text-[#DC2626]/30 tne-float-delayed"
+        className="absolute top-16 right-[12%] w-8 h-8 text-[#DC2626]/40 tne-twinkle"
         viewBox="0 0 32 32"
         fill="currentColor"
       >
@@ -42,7 +42,7 @@ export default function CreativeBackdrop() {
       </svg>
 
       <svg
-        className="hidden md:block absolute bottom-16 left-[12%] w-6 h-6 text-[#F59E0B]/45 tne-float"
+        className="hidden md:block absolute bottom-16 left-[12%] w-6 h-6 text-[#F59E0B]/55 tne-twinkle-delayed"
         viewBox="0 0 32 32"
         fill="currentColor"
       >
@@ -51,7 +51,7 @@ export default function CreativeBackdrop() {
 
       {/* Floating open book doodle */}
       <svg
-        className="hidden lg:block absolute bottom-10 right-[8%] w-16 h-14 text-[#B91C1C]/20 tne-float-delayed"
+        className="hidden lg:block absolute bottom-10 right-[8%] w-16 h-14 text-[#B91C1C]/22 tne-float-delayed"
         viewBox="0 0 64 52"
         fill="none"
       >
@@ -66,7 +66,7 @@ export default function CreativeBackdrop() {
       </svg>
 
       {/* Subtle ABC letter stamp */}
-      <span className="hidden xl:inline-block absolute top-1/2 left-[2%] -rotate-12 text-[18px] font-black tracking-widest text-[#B91C1C]/15">
+      <span className="hidden xl:inline-block absolute top-1/2 left-[2%] -rotate-12 text-[18px] font-black tracking-widest text-[#B91C1C]/15 tne-float">
         ABC
       </span>
     </div>

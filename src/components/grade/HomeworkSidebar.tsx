@@ -90,10 +90,10 @@ export default function HomeworkSidebar({
                   }`}
                 >
                   <span
-                    className={`mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors ${
+                    className={`mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${
                       checked
-                        ? "bg-[#B91C1C] border-[#B91C1C] text-white"
-                        : "bg-white border-[#D1D5DB]"
+                        ? "bg-[#B91C1C] border-[#B91C1C] text-white scale-110"
+                        : "bg-white border-[#D1D5DB] scale-100"
                     }`}
                   >
                     {checked && <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />}

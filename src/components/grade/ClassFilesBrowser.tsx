@@ -91,7 +91,7 @@ export default function ClassFilesBrowser({
               </button>
 
               {isOpen && (
-                <div className="border-t border-[#EFE3E3] bg-white px-4 py-3 space-y-2.5">
+                <div className="tne-accordion-open border-t border-[#EFE3E3] bg-white px-4 py-3 space-y-2.5">
                   {folderFiles.length === 0 ? (
                     <p className="text-[13px] text-[#6B7280] py-2">
                       No files uploaded to this folder yet. Check back after class!

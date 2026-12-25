@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import CreativeBackdrop from "@/components/CreativeBackdrop";
+import MotionReveal from "@/components/MotionReveal";
 import SignupForm from "@/components/auth/SignupForm";
 import { getCurrentSession } from "@/lib/auth";
 
@@ -27,7 +28,9 @@ export default async function SignupPage({
     <div className="relative py-10 sm:py-14 overflow-hidden">
       <CreativeBackdrop />
       <div className="tne-container relative max-w-[1120px]">
-        <SignupForm initialRole={initialRole} />
+        <MotionReveal variant="scale">
+          <SignupForm initialRole={initialRole} />
+        </MotionReveal>
       </div>
     </div>
   );

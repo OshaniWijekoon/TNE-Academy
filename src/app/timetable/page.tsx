@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { MessageCircle } from "lucide-react";
+import MotionReveal from "@/components/MotionReveal";
 import { getCurrentSession } from "@/lib/auth";
 import { buildWhatsAppUrl, readPublicAcademyData } from "@/lib/store";
 
@@ -24,7 +25,7 @@ export default async function TimetablePage() {
   return (
     <div className="tne-container pt-12 pb-8">
       {/* Page Header */}
-      <div className="mb-10">
+      <MotionReveal variant="up" className="mb-10">
         <p className="text-[13px] font-extrabold text-[#B91C1C] tracking-wide mb-3">
           TNE SCHEDULE &amp; HELP
         </p>
@@ -34,82 +35,85 @@ export default async function TimetablePage() {
         <p className="mt-2.5 text-[16px] text-[#4B5563]">
           View weekly class times for Grades 1–11 or reach out directly on WhatsApp.
         </p>
-      </div>
+      </MotionReveal>
 
       {/* Two Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
         {/* Timetable Card */}
-        <div className="lg:col-span-7 tne-card flex flex-col">
-          <div className="h-[64px] bg-[#FFF8F8] border-b-2 border-[#F1E5E5] px-7 flex items-center">
-            <h2 className="text-[16px] font-black text-[#111827]">
-              Weekly Class Schedule
-            </h2>
-          </div>
-
-          <div className="p-6 sm:p-7 flex-1 flex flex-col">
-            <div className="overflow-x-auto flex-1">
-              <div className="min-w-[460px]">
-                <div className="grid grid-cols-12 px-4 pb-3 border-b-2 border-[#F1E5E5] text-[12px] font-extrabold text-[#B91C1C] tracking-wide">
-                  <div className="col-span-3">DAY</div>
-                  <div className="col-span-5">CLASS GROUP</div>
-                  <div className="col-span-4">TIME</div>
-                </div>
-
-                <div className="mt-3.5 space-y-3">
-                  {data.timetable.map((slot, idx) => {
-                    const rowBg = slot.highlighted
-                      ? "bg-[#FEF2F2] border-2 border-[#FECACA]"
-                      : idx % 2 === 0
-                        ? "bg-[#FAFAFA] border border-[#EFEFEF]"
-                        : "bg-white border border-[#EFEFEF]";
-                    return (
-                      <div
-                        key={slot.id}
-                        className={`grid grid-cols-12 items-center min-h-[54px] px-4 rounded-2xl text-[15px] ${rowBg}`}
-                      >
-                        <div
-                          className={`col-span-3 font-extrabold ${
-                            slot.highlighted ? "text-[#B91C1C]" : "text-[#111827]"
-                          }`}
-                        >
-                          {slot.day}
-                        </div>
-                        <div
-                          className={`col-span-5 ${
-                            slot.highlighted
-                              ? "font-bold text-[#111827]"
-                              : "text-[#4B5563] font-medium"
-                          }`}
-                        >
-                          {slot.classGroup}
-                        </div>
-                        <div
-                          className={`col-span-4 ${
-                            slot.highlighted
-                              ? "font-black text-[#B91C1C]"
-                              : "font-bold text-[#111827]"
-                          }`}
-                        >
-                          {slot.time}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+        <MotionReveal variant="left" className="lg:col-span-7 flex">
+          <div className="tne-card flex flex-col w-full">
+            <div className="h-[64px] bg-[#FFF8F8] border-b-2 border-[#F1E5E5] px-7 flex items-center">
+              <h2 className="text-[16px] font-black text-[#111827]">
+                Weekly Class Schedule
+              </h2>
             </div>
 
-            <p className="mt-8 text-[12px] text-[#6B7280]">
-              Schedule updates made in the Teacher Portal appear here immediately.
-            </p>
+            <div className="p-6 sm:p-7 flex-1 flex flex-col">
+              <div className="overflow-x-auto flex-1">
+                <div className="min-w-[460px]">
+                  <div className="grid grid-cols-12 px-4 pb-3 border-b-2 border-[#F1E5E5] text-[12px] font-extrabold text-[#B91C1C] tracking-wide">
+                    <div className="col-span-3">DAY</div>
+                    <div className="col-span-5">CLASS GROUP</div>
+                    <div className="col-span-4">TIME</div>
+                  </div>
+
+                  <div className="mt-3.5 space-y-3">
+                    {data.timetable.map((slot, idx) => {
+                      const rowBg = slot.highlighted
+                        ? "bg-[#FEF2F2] border-2 border-[#FECACA]"
+                        : idx % 2 === 0
+                          ? "bg-[#FAFAFA] border border-[#EFEFEF]"
+                          : "bg-white border border-[#EFEFEF]";
+                      return (
+                        <div
+                          key={slot.id}
+                          className={`grid grid-cols-12 items-center min-h-[54px] px-4 rounded-2xl text-[15px] hover:translate-x-1 transition-transform ${rowBg}`}
+                        >
+                          <div
+                            className={`col-span-3 font-extrabold ${
+                              slot.highlighted ? "text-[#B91C1C]" : "text-[#111827]"
+                            }`}
+                          >
+                            {slot.day}
+                          </div>
+                          <div
+                            className={`col-span-5 ${
+                              slot.highlighted
+                                ? "font-bold text-[#111827]"
+                                : "text-[#4B5563] font-medium"
+                            }`}
+                          >
+                            {slot.classGroup}
+                          </div>
+                          <div
+                            className={`col-span-4 ${
+                              slot.highlighted
+                                ? "font-black text-[#B91C1C]"
+                                : "font-bold text-[#111827]"
+                            }`}
+                          >
+                            {slot.time}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-8 text-[12px] text-[#6B7280]">
+                Schedule updates made in the Teacher Portal appear here immediately.
+              </p>
+            </div>
           </div>
-        </div>
+        </MotionReveal>
 
         {/* Contact Card */}
-        <div
-          id="contact"
-          className="lg:col-span-5 rounded-[22px] bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] border-2 border-[#991B1B] shadow-[0_18px_36px_-14px_rgba(185,28,28,0.45)] p-9 flex flex-col justify-between text-white scroll-mt-24"
-        >
+        <MotionReveal variant="right" delay={100} className="lg:col-span-5 flex">
+          <div
+            id="contact"
+            className="w-full rounded-[22px] bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] border-2 border-[#991B1B] shadow-[0_18px_36px_-14px_rgba(185,28,28,0.45)] p-9 flex flex-col justify-between text-white scroll-mt-24"
+          >
           <div>
             <h2 className="text-[24px] font-black">Contact TNE</h2>
             <p className="mt-2 text-[14px] text-[#FEE2E2]">
@@ -157,7 +161,8 @@ export default async function TimetablePage() {
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             {isExternalWa ? "Chat on WhatsApp →" : "Email Teacher to Chat →"}
           </a>
-        </div>
+          </div>
+        </MotionReveal>
       </div>
     </div>
   );
