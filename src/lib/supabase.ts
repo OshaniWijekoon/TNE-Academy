@@ -1,6 +1,6 @@
-import type { AcademyData, QuizSubmission, StorageMode } from "./types";
+import type { AcademyData, QuizSubmission, StorageMode, UserAccount, UserRole } from "./types";
 
-export type AcademyStateRecord = Omit<AcademyData, "quizSubmissions">;
+export type AcademyStateRecord = Omit<AcademyData, "quizSubmissions" | "users">;
 
 interface SupabaseConfig {
   url: string;
@@ -178,6 +178,138 @@ export async function supabaseClearQuizSubmissions(): Promise<void> {
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
     throw new Error(`Supabase clear quiz_submissions failed (${res.status}): ${detail}`);
+  }
+}
+
+interface UserRow {
+  id: string;
+  role: UserRole;
+  full_name: string;
+  email: string;
+  password_hash: string;
+  grade_id: number | null;
+  created_at: string;
+}
+
+function mapUserRow(row: UserRow): UserAccount {
+  return {
+    id: row.id,
+    role: row.role,
+    fullName: row.full_name,
+    email: row.email,
+    passwordHash: row.password_hash,
+    gradeId: row.grade_id ?? undefined,
+    createdAt: row.created_at,
+  };
+}
+
+export async function supabaseListUsers(): Promise<UserAccount[]> {
+  const cfg = requireConfig();
+  const res = await fetch(
+    `${cfg.url}/rest/v1/users?select=id,role,full_name,email,password_hash,grade_id,created_at&order=created_at.desc`,
+    {
+      method: "GET",
+      headers: authHeaders(cfg.serviceRoleKey, { Accept: "application/json" }),
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Supabase list users failed (${res.status}): ${detail}`);
+  }
+
+  const rows = (await res.json()) as UserRow[];
+  return rows.map(mapUserRow);
+}
+
+export async function supabaseFindUserByEmail(email: string): Promise<UserAccount | null> {
+  const cfg = requireConfig();
+  const normalized = encodeURIComponent(email.trim().toLowerCase());
+  const res = await fetch(
+    `${cfg.url}/rest/v1/users?email=eq.${normalized}&select=id,role,full_name,email,password_hash,grade_id,created_at&limit=1`,
+    {
+      method: "GET",
+      headers: authHeaders(cfg.serviceRoleKey, { Accept: "application/json" }),
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Supabase find user by email failed (${res.status}): ${detail}`);
+  }
+
+  const rows = (await res.json()) as UserRow[];
+  return rows[0] ? mapUserRow(rows[0]) : null;
+}
+
+export async function supabaseFindUserById(id: string): Promise<UserAccount | null> {
+  const cfg = requireConfig();
+  const encoded = encodeURIComponent(id);
+  const res = await fetch(
+    `${cfg.url}/rest/v1/users?id=eq.${encoded}&select=id,role,full_name,email,password_hash,grade_id,created_at&limit=1`,
+    {
+      method: "GET",
+      headers: authHeaders(cfg.serviceRoleKey, { Accept: "application/json" }),
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Supabase find user by id failed (${res.status}): ${detail}`);
+  }
+
+  const rows = (await res.json()) as UserRow[];
+  return rows[0] ? mapUserRow(rows[0]) : null;
+}
+
+export async function supabaseInsertUser(user: UserAccount): Promise<void> {
+  const cfg = requireConfig();
+  const res = await fetch(`${cfg.url}/rest/v1/users`, {
+    method: "POST",
+    headers: authHeaders(cfg.serviceRoleKey, {
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    }),
+    body: JSON.stringify({
+      id: user.id,
+      role: user.role,
+      full_name: user.fullName,
+      email: user.email.trim().toLowerCase(),
+      password_hash: user.passwordHash,
+      grade_id: user.gradeId ?? null,
+      created_at: user.createdAt,
+    }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Supabase insert user failed (${res.status}): ${detail}`);
+  }
+}
+
+export async function supabaseUpdateUserPassword(
+  userId: string,
+  passwordHash: string
+): Promise<void> {
+  const cfg = requireConfig();
+  const encoded = encodeURIComponent(userId);
+  const res = await fetch(`${cfg.url}/rest/v1/users?id=eq.${encoded}`, {
+    method: "PATCH",
+    headers: authHeaders(cfg.serviceRoleKey, {
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    }),
+    body: JSON.stringify({ password_hash: passwordHash }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Supabase update user password failed (${res.status}): ${detail}`);
   }
 }
 

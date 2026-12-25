@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getCurrentSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
@@ -12,11 +15,13 @@ export const metadata: Metadata = {
     "Easy student hub for TN English Academy (Grades 1–11). Download weekly notes, grammar worksheets, past papers, and take instant self-check quizzes.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getCurrentSession();
+
   return (
     <html lang="en">
       <head>
@@ -31,8 +36,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-[#111827] font-sans">
-        <Navbar />
+      <body className="min-h-screen flex flex-col text-[#111827] font-sans">
+        <Navbar initialUser={session} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ClassFilesBrowser from "@/components/grade/ClassFilesBrowser";
 import HomeworkSidebar from "@/components/grade/HomeworkSidebar";
 import InteractiveQuiz from "@/components/grade/InteractiveQuiz";
+import { getCurrentSession } from "@/lib/auth";
 import { buildWhatsAppUrl, readPublicAcademyData } from "@/lib/store";
 import { SECTION_METAS } from "@/lib/types";
 
@@ -31,6 +32,9 @@ export default async function GradeDetailPage(context: {
   if (!Number.isInteger(gradeId) || gradeId < 1 || gradeId > 11) {
     notFound();
   }
+
+  const session = await getCurrentSession();
+  if (!session) redirect(`/login?next=/grade/${gradeId}`);
 
   const data = await readPublicAcademyData();
   const grade = data.grades.find((g) => g.id === gradeId);
@@ -66,7 +70,7 @@ export default async function GradeDetailPage(context: {
             <span className="text-[#B91C1C] font-bold">{grade.name}</span>
           </nav>
 
-          <span className="inline-flex items-center px-4 h-7 rounded-full bg-[#FEF2F2] text-[#B91C1C] text-[12px] font-extrabold tracking-wide">
+          <span className="inline-flex items-center px-4 h-7 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold tracking-wide">
             GRADE {grade.paddedId}
           </span>
 
@@ -78,18 +82,12 @@ export default async function GradeDetailPage(context: {
           </p>
         </div>
 
-        {/* Prev / Next Grade Pill Buttons */}
+        {/* Prev / Next Grade Tactile Pill Buttons */}
         <div className="flex items-center gap-3 shrink-0">
-          <Link
-            href={prevHref}
-            className="min-w-[126px] px-5 h-10 rounded-full bg-white border-[1.5px] border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors text-[#111827] text-[13px] font-bold inline-flex items-center justify-center whitespace-nowrap"
-          >
+          <Link href={prevHref} className="tne-btn-secondary tne-btn-sm whitespace-nowrap">
             {prevLabel}
           </Link>
-          <Link
-            href={nextHref}
-            className="min-w-[132px] px-5 h-10 rounded-full bg-[#FEF2F2] border border-[#FECACA] hover:bg-[#FEE2E2] transition-colors text-[#B91C1C] text-[13px] font-bold inline-flex items-center justify-center whitespace-nowrap"
-          >
+          <Link href={nextHref} className="tne-btn-soft tne-btn-sm whitespace-nowrap">
             {nextLabel}
           </Link>
         </div>
@@ -119,6 +117,7 @@ export default async function GradeDetailPage(context: {
         gradeId={grade.id}
         questions={grade.quizQuestions}
         googleFormUrl={grade.googleFormUrl}
+        defaultStudentName={session.fullName}
       />
     </div>
   );

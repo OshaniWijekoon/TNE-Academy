@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
-import { isTeacherAuthenticated } from "@/lib/auth";
+import { getTeacherAuthError } from "@/lib/auth";
 import { deleteStoredClassFile, isSafeHttpUrl, updateAcademyData } from "@/lib/store";
 import type { ClassFileItem, FolderKey } from "@/lib/types";
 
 const ALLOWED_FOLDERS = new Set<FolderKey>(["notes", "grammar", "past_papers"]);
 
 export async function POST(request: Request) {
-  if (!(await isTeacherAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const authErr = await getTeacherAuthError();
+  if (authErr) {
+    return NextResponse.json({ error: authErr.error }, { status: authErr.status });
   }
 
   let body: unknown;
@@ -96,8 +97,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!(await isTeacherAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const authErr = await getTeacherAuthError();
+  if (authErr) {
+    return NextResponse.json({ error: authErr.error }, { status: authErr.status });
   }
 
   let body: unknown;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Bell,
   CalendarClock,
@@ -9,12 +10,12 @@ import {
   ClipboardCheck,
   ExternalLink,
   FolderUp,
-  Lock,
   LogOut,
   Plus,
   Save,
   Trash2,
   Upload,
+  Users,
 } from "lucide-react";
 import {
   FOLDER_METAS,
@@ -30,22 +31,18 @@ import {
 
 interface TeacherDashboardProps {
   initialData: PublicAcademyData;
-  initialAuthenticated: boolean;
   storageMode: StorageMode;
+  teacherName: string;
 }
 
 type TabKey = "notices" | "files" | "quizzes" | "timetable";
 
 export default function TeacherDashboard({
   initialData,
-  initialAuthenticated,
   storageMode,
+  teacherName,
 }: TeacherDashboardProps) {
-  const [authenticated, setAuthenticated] = useState(initialAuthenticated);
-  const [pinInput, setPinInput] = useState("");
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [authLoading, setAuthLoading] = useState(false);
-
+  const router = useRouter();
   const [data, setData] = useState<PublicAcademyData>(initialData);
   const [activeTab, setActiveTab] = useState<TabKey>("notices");
   const [selectedGradeId, setSelectedGradeId] = useState<number>(1);
@@ -82,6 +79,7 @@ export default function TeacherDashboard({
   const [timetableDraft, setTimetableDraft] = useState<TimetableSlot[]>(data.timetable);
   const [contactDraft, setContactDraft] = useState(data.contact);
   const [newPin, setNewPin] = useState("");
+  const [newPassword, setNewPassword] = useState("");
 
   const showToast = (kind: "ok" | "err", message: string) => {
     setToast({ kind, message });
@@ -100,53 +98,10 @@ export default function TeacherDashboard({
     setQuestionsDraft(grade.quizQuestions);
   };
 
-  const refreshData = async () => {
-    const res = await fetch("/api/academy", { cache: "no-store" });
-    if (res.ok) {
-      const next = (await res.json()) as PublicAcademyData;
-      setData(next);
-      setNoticesDraft(next.notices);
-      setTimetableDraft(next.timetable);
-      setContactDraft(next.contact);
-      const grade = next.grades.find((g) => g.id === selectedGradeId);
-      if (grade) {
-        setDriveUrlDraft(grade.driveFolderUrl);
-        setTasksDraft(grade.tasks);
-        setGoogleFormDraft(grade.googleFormUrl);
-        setQuestionsDraft(grade.quizQuestions);
-      }
-    }
-  };
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthLoading(true);
-    setAuthError(null);
-    try {
-      const res = await fetch("/api/teacher/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin: pinInput }),
-      });
-      const json = (await res.json()) as { authenticated?: boolean; error?: string };
-      if (!res.ok) {
-        setAuthError(json.error || "Login failed");
-        return;
-      }
-      setAuthenticated(true);
-      setPinInput("");
-      await refreshData();
-    } catch {
-      setAuthError("Could not reach server. Please try again.");
-    } finally {
-      setAuthLoading(false);
-    }
-  };
-
   const handleLogout = async () => {
-    await fetch("/api/teacher/auth", { method: "DELETE" });
-    setAuthenticated(false);
-    setPinInput("");
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/");
+    router.refresh();
   };
 
   // --- Notices handlers ---
@@ -426,12 +381,14 @@ export default function TeacherDashboard({
         body: JSON.stringify({
           contact: contactDraft,
           newPin: newPin.trim() || undefined,
+          newPassword: newPassword || undefined,
         }),
       });
       const json = (await res.json()) as {
         error?: string;
         contact?: PublicAcademyData["contact"];
         pinChanged?: boolean;
+        passwordChanged?: boolean;
       };
       if (!res.ok) {
         showToast("err", json.error || "Could not save settings");
@@ -442,79 +399,19 @@ export default function TeacherDashboard({
         setData((prev) => ({ ...prev, contact: json.contact! }));
       }
       setNewPin("");
-      showToast(
-        "ok",
-        json.pinChanged
-          ? "Contact details and new Teacher PIN saved."
-          : "Contact details updated."
-      );
+      setNewPassword("");
+      const updates: string[] = ["Contact details"];
+      if (json.pinChanged) updates.push("Teacher Access Code");
+      if (json.passwordChanged) updates.push("login password");
+      showToast("ok", `${updates.join(", ")} saved!`);
     } finally {
       setBusy(false);
     }
   };
 
-  // ---- Login Screen ----
-  if (!authenticated) {
-    return (
-      <div className="tne-container py-16">
-        <div className="max-w-md mx-auto tne-card">
-          <div className="h-2 bg-[#B91C1C]" />
-          <div className="p-8">
-            <div className="w-12 h-12 rounded-2xl bg-[#FEF2F2] text-[#B91C1C] flex items-center justify-center mb-5">
-              <Lock className="w-6 h-6" aria-hidden="true" />
-            </div>
-            <h1 className="text-[26px] font-black text-[#111827]">Teacher Portal</h1>
-            <p className="mt-2 text-[14px] text-[#4B5563]">
-              Sign in with your Teacher PIN to manage notices, upload PDF worksheets, edit
-              quizzes, and update the class timetable.
-            </p>
-
-            <form onSubmit={handleLogin} className="mt-6 space-y-4">
-              <div>
-                <label
-                  htmlFor="tne-pin"
-                  className="block text-[13px] font-bold text-[#111827] mb-1.5"
-                >
-                  Teacher PIN
-                </label>
-                <input
-                  id="tne-pin"
-                  type="password"
-                  value={pinInput}
-                  onChange={(e) => setPinInput(e.target.value)}
-                  placeholder="Enter PIN"
-                  autoComplete="current-password"
-                  className="w-full h-12 px-4 rounded-xl border border-[#E5E7EB] text-[15px] focus:border-[#B91C1C] outline-none"
-                />
-              </div>
-
-              {authError && (
-                <p className="text-[13px] font-semibold text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-xl px-4 py-2.5">
-                  {authError}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={authLoading}
-                className="w-full h-12 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] disabled:opacity-60 text-white text-[14px] font-bold transition-colors"
-              >
-                {authLoading ? "Signing in..." : "Enter Teacher Portal →"}
-              </button>
-            </form>
-
-            <p className="mt-5 text-[12px] text-[#6B7280] text-center">
-              Default local setup PIN: <strong className="text-[#111827]">1234</strong> (change
-              it anytime inside Timetable &amp; Contact settings).
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   const totalFiles = data.grades.reduce((sum, g) => sum + g.files.length, 0);
   const totalQuestions = data.grades.reduce((sum, g) => sum + g.quizQuestions.length, 0);
+  const studentsList = data.students ?? [];
   const filteredSubmissions =
     resultsGradeFilter === 0
       ? data.quizSubmissions
@@ -525,12 +422,12 @@ export default function TeacherDashboard({
     { key: "files", label: "Grade Files & Tasks", icon: <FolderUp className="w-4 h-4" /> },
     {
       key: "quizzes",
-      label: "Quizzes & Results",
+      label: "Quizzes & Students",
       icon: <ClipboardCheck className="w-4 h-4" />,
     },
     {
       key: "timetable",
-      label: "Timetable & Contact",
+      label: "Timetable & Settings",
       icon: <CalendarClock className="w-4 h-4" />,
     },
   ];
@@ -538,10 +435,10 @@ export default function TeacherDashboard({
   return (
     <div className="tne-container pt-10 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5E7EB]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#F1E5E5]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center px-3 h-7 rounded-full bg-[#FEF2F2] text-[#B91C1C] text-[11px] font-extrabold tracking-wide">
+            <span className="inline-flex items-center px-3 h-7 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[11px] font-extrabold tracking-wide">
               TEACHER ADMIN
             </span>
             {storageMode === "supabase" ? (
@@ -558,22 +455,20 @@ export default function TeacherDashboard({
             Teacher Dashboard
           </h1>
           <p className="text-[14px] text-[#4B5563]">
-            Every change saves instantly to the academy hub for Grades 1–11 students.
+            Signed in as <strong className="text-[#111827]">{teacherName}</strong>. Every
+            change saves instantly for Grades 1–11 students.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="px-4 h-10 rounded-full border border-[#E5E7EB] text-[13px] font-bold text-[#111827] hover:bg-[#F9FAFB] inline-flex items-center gap-1.5"
-          >
+          <Link href="/" className="tne-btn-secondary tne-btn-sm">
             View Student Hub
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="px-4 h-10 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[13px] font-bold inline-flex items-center gap-1.5 hover:bg-[#FEE2E2]"
+            className="tne-btn-soft tne-btn-sm"
           >
             <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
             Sign Out
@@ -585,7 +480,7 @@ export default function TeacherDashboard({
       {toast && (
         <div
           role="status"
-          className={`mt-5 rounded-xl px-4 py-3 text-[13px] font-bold border flex items-center gap-2 ${
+          className={`mt-5 rounded-2xl px-4 py-3 text-[13px] font-bold border-2 flex items-center gap-2 ${
             toast.kind === "ok"
               ? "bg-emerald-50 border-emerald-200 text-emerald-800"
               : "bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]"
@@ -597,16 +492,17 @@ export default function TeacherDashboard({
       )}
 
       {/* Summary Metrics */}
-      <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="mt-6 grid grid-cols-2 lg:grid-cols-5 gap-4">
         {[
           { label: "Active Notices", value: data.notices.length },
-          { label: "Files & Links (G1–11)", value: totalFiles },
+          { label: "Registered Students", value: studentsList.length },
+          { label: "Files & Links", value: totalFiles },
           { label: "Quiz Questions", value: totalQuestions },
           { label: "Quiz Attempts", value: data.quizSubmissions.length },
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-[16px] bg-[#F9FAFB] border border-[#E5E7EB] p-5"
+            className="rounded-[18px] bg-white/95 border-2 border-[#EFE3E3] p-5 shadow-sm"
           >
             <p className="text-[12px] font-bold text-[#6B7280]">{stat.label}</p>
             <p className="mt-1 text-[28px] font-black text-[#111827]">{stat.value}</p>
@@ -615,7 +511,7 @@ export default function TeacherDashboard({
       </div>
 
       {/* Tab Bar */}
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div className="mt-8 flex flex-wrap gap-2.5">
         {TABS.map((tab) => {
           const active = activeTab === tab.key;
           return (
@@ -623,11 +519,11 @@ export default function TeacherDashboard({
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`px-5 h-11 rounded-full text-[13px] font-bold inline-flex items-center gap-2 transition-colors border ${
+              className={
                 active
-                  ? "bg-[#B91C1C] border-[#B91C1C] text-white"
-                  : "bg-white border-[#E5E7EB] text-[#111827] hover:border-[#FECACA] hover:text-[#B91C1C]"
-              }`}
+                  ? "tne-btn-primary tne-btn-sm"
+                  : "tne-btn-secondary tne-btn-sm"
+              }
             >
               {tab.icon}
               {tab.label}
@@ -1271,6 +1167,52 @@ export default function TeacherDashboard({
               </div>
             )}
           </div>
+
+          {/* Registered Students List */}
+          <div className="tne-card p-6 sm:p-8">
+            <h3 className="text-[18px] font-black text-[#111827] mb-4 flex items-center gap-2">
+              <Users className="w-5 h-5 text-[#B91C1C]" aria-hidden="true" />
+              Registered Students ({studentsList.length})
+            </h3>
+            {studentsList.length === 0 ? (
+              <p className="text-[13px] text-[#6B7280]">
+                No students registered yet. Students can sign up free at{" "}
+                <Link href="/signup" className="text-[#B91C1C] font-bold underline">
+                  /signup
+                </Link>
+                .
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-[13px]">
+                  <thead>
+                    <tr className="border-b border-[#E5E7EB] text-[11px] font-extrabold text-[#B91C1C] uppercase">
+                      <th className="py-2.5 pr-4">Name</th>
+                      <th className="py-2.5 pr-4">Email</th>
+                      <th className="py-2.5 pr-4">Grade</th>
+                      <th className="py-2.5">Joined</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {studentsList.map((stu) => (
+                      <tr key={stu.id} className="border-b border-[#F3F4F6]">
+                        <td className="py-3 pr-4 font-bold text-[#111827]">
+                          {stu.fullName}
+                        </td>
+                        <td className="py-3 pr-4 text-[#4B5563]">{stu.email}</td>
+                        <td className="py-3 pr-4 font-bold text-[#B91C1C]">
+                          Grade {stu.gradeId || "-"}
+                        </td>
+                        <td className="py-3 text-[#6B7280]">
+                          {new Date(stu.createdAt).toLocaleDateString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -1475,23 +1417,37 @@ export default function TeacherDashboard({
                 />
               </div>
 
-              <div className="pt-3 border-t border-[#E5E7EB]">
-                <label className="block text-[12px] font-bold text-[#4B5563] mb-1">
-                  Change Teacher PIN (leave blank to keep current)
-                </label>
-                <input
-                  type="password"
-                  value={newPin}
-                  onChange={(e) => setNewPin(e.target.value)}
-                  placeholder="New 4–20 character PIN"
-                  className="w-full h-10 px-3 rounded-lg border border-[#E5E7EB] text-[13px]"
-                />
+              <div className="pt-3 border-t border-[#E5E7EB] space-y-3">
+                <div>
+                  <label className="block text-[12px] font-bold text-[#4B5563] mb-1">
+                    Change Teacher Access Code (for new teacher sign-ups)
+                  </label>
+                  <input
+                    type="password"
+                    value={newPin}
+                    onChange={(e) => setNewPin(e.target.value)}
+                    placeholder="New 4–20 character access code"
+                    className="w-full h-10 px-3 rounded-lg border border-[#E5E7EB] text-[13px]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[12px] font-bold text-[#4B5563] mb-1">
+                    Update Your Login Password (leave blank to keep current)
+                  </label>
+                  <input
+                    type="password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="New password (min. 6 characters)"
+                    className="w-full h-10 px-3 rounded-lg border border-[#E5E7EB] text-[13px]"
+                  />
+                </div>
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full h-11 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] text-white text-[13px] font-bold inline-flex items-center justify-center gap-2"
+                className="tne-btn-primary w-full text-[13.5px]"
               >
                 <Save className="w-4 h-4" />
                 Save Settings

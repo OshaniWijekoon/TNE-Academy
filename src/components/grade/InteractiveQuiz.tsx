@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, ExternalLink, RotateCcw, XCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, RotateCcw, Sparkles, XCircle } from "lucide-react";
 import type { QuizQuestion } from "@/lib/types";
 
 interface InteractiveQuizProps {
   gradeId: number;
   questions: QuizQuestion[];
   googleFormUrl: string;
+  defaultStudentName?: string;
 }
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
@@ -16,9 +17,10 @@ export default function InteractiveQuiz({
   gradeId,
   questions,
   googleFormUrl,
+  defaultStudentName = "",
 }: InteractiveQuizProps) {
   const [started, setStarted] = useState(false);
-  const [studentName, setStudentName] = useState("");
+  const [studentName, setStudentName] = useState(defaultStudentName);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [score, setScore] = useState(0);
@@ -63,7 +65,7 @@ export default function InteractiveQuiz({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           gradeId,
-          studentName: studentName.trim() || "Student",
+          studentName: studentName.trim() || defaultStudentName || "Student",
           score: earned,
           total: questions.length,
         }),
@@ -91,26 +93,27 @@ export default function InteractiveQuiz({
   return (
     <section
       id="grade-quiz"
-      className="mt-10 rounded-[18px] bg-[#FEF2F2] border-[1.5px] border-dashed border-[#FECACA] p-7 sm:p-10 scroll-mt-24"
+      className="mt-10 rounded-[22px] bg-[#FEF2F2] border-2 border-dashed border-[#FCA5A5] p-7 sm:p-10 scroll-mt-24"
     >
       {!started ? (
         <div className="min-h-[130px] flex flex-col items-center justify-center text-center">
-          <h2 className="text-[22px] font-black text-[#111827]">
+          <h2 className="text-[24px] font-black text-[#111827]">
             Grade {gradeId} Interactive Quiz
           </h2>
-          <p className="mt-2.5 text-[14px] text-[#4B5563] max-w-xl">
+          <p className="mt-2.5 text-[14.5px] text-[#4B5563] max-w-xl">
             Practice {questions.length} grade-matched English questions right here with instant
             auto-grading and helpful explanations for every answer.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <button
               type="button"
               disabled={questions.length === 0}
               onClick={() => setStarted(true)}
-              className="px-6 h-[38px] rounded-full bg-[#B91C1C] hover:bg-[#991B1B] disabled:opacity-50 text-white text-[13px] font-bold transition-colors"
+              className="tne-btn-primary text-[14px]"
             >
-              Start Grade {gradeId} Quiz · Instant Score Enabled
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
+              Start Grade {gradeId} Quiz · Instant Score
             </button>
 
             {googleFormUrl && (
@@ -118,7 +121,7 @@ export default function InteractiveQuiz({
                 href={googleFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 h-[38px] rounded-full bg-white border border-[#FECACA] text-[#B91C1C] text-[13px] font-bold inline-flex items-center gap-1.5 hover:bg-white/80 transition-colors"
+                className="tne-btn-secondary text-[14px]"
               >
                 Open Google Form
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -128,9 +131,9 @@ export default function InteractiveQuiz({
         </div>
       ) : (
         <div>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#FECACA]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#FECACA]">
             <div>
-              <span className="inline-flex items-center px-3 h-6 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold tracking-wide">
+              <span className="inline-flex items-center px-3 h-6 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold tracking-wide border border-[#FECACA]">
                 GRADE {String(gradeId).padStart(2, "0")} SELF-CHECK
               </span>
               <h2 className="mt-2 text-[22px] font-black text-[#111827]">
@@ -144,7 +147,7 @@ export default function InteractiveQuiz({
                   href={googleFormUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 h-9 rounded-full bg-white border border-[#FECACA] text-[#B91C1C] text-[12px] font-bold inline-flex items-center gap-1.5"
+                  className="tne-btn-soft tne-btn-sm"
                 >
                   Google Form
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -153,7 +156,7 @@ export default function InteractiveQuiz({
               <button
                 type="button"
                 onClick={() => setStarted(false)}
-                className="px-4 h-9 rounded-full bg-white border border-[#E5E7EB] text-[#4B5563] text-[12px] font-bold hover:text-[#111827]"
+                className="tne-btn-secondary tne-btn-sm"
               >
                 Collapse
               </button>
@@ -161,7 +164,7 @@ export default function InteractiveQuiz({
           </div>
 
           {submitted && (
-            <div className="mt-6 rounded-[16px] bg-white border border-[#FECACA] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-6 rounded-2xl bg-white border-2 border-[#FECACA] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-[12px] font-extrabold text-[#B91C1C] uppercase tracking-wide">
                   Instant Result
@@ -190,7 +193,7 @@ export default function InteractiveQuiz({
               <button
                 type="button"
                 onClick={handleRetake}
-                className="shrink-0 px-5 h-11 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] text-white text-[13px] font-bold inline-flex items-center justify-center gap-2"
+                className="tne-btn-primary shrink-0 text-[13.5px]"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 Retake Quiz
@@ -200,12 +203,12 @@ export default function InteractiveQuiz({
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
             {!submitted && (
-              <div className="rounded-[14px] bg-white border border-[#E5E7EB] p-5">
+              <div className="rounded-2xl bg-white border-2 border-[#EFE3E3] p-5">
                 <label
                   htmlFor="tne-student-name"
                   className="block text-[13px] font-extrabold text-[#111827] mb-2"
                 >
-                  Your Name (optional — shown to your teacher)
+                  Student Name (shown to your teacher)
                 </label>
                 <input
                   id="tne-student-name"
@@ -214,7 +217,7 @@ export default function InteractiveQuiz({
                   onChange={(e) => setStudentName(e.target.value)}
                   placeholder="e.g., Amaya Perera"
                   maxLength={80}
-                  className="w-full max-w-sm h-11 px-4 rounded-xl border border-[#E5E7EB] text-[14px] text-[#111827] focus:border-[#B91C1C] outline-none"
+                  className="w-full max-w-sm h-11 px-4 rounded-xl border-2 border-[#E5E7EB] text-[14px] font-semibold text-[#111827] focus:border-[#B91C1C] outline-none"
                 />
               </div>
             )}
@@ -226,7 +229,7 @@ export default function InteractiveQuiz({
               return (
                 <div
                   key={q.id}
-                  className="rounded-[14px] bg-white border border-[#E5E7EB] p-5 sm:p-6"
+                  className="rounded-2xl bg-white border-2 border-[#EFE3E3] p-5 sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <p className="text-[15px] font-extrabold text-[#111827] leading-snug">
@@ -250,20 +253,21 @@ export default function InteractiveQuiz({
                       const isAnswer = optIdx === q.correctIndex;
 
                       let btnStyle =
-                        "bg-[#F9FAFB] border-[#E5E7EB] text-[#111827] hover:border-[#FECACA]";
+                        "bg-[#FAFAFA] border-[#E5E7EB] text-[#111827] hover:border-[#FCA5A5] shadow-[0_3px_0_0_#E5E7EB]";
 
                       if (submitted) {
                         if (isAnswer) {
                           btnStyle =
-                            "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                            "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold shadow-[0_3px_0_0_#10B981]";
                         } else if (isChosen && !isAnswer) {
-                          btnStyle = "bg-[#FEF2F2] border-[#B91C1C] text-[#991B1B]";
+                          btnStyle =
+                            "bg-[#FEF2F2] border-[#B91C1C] text-[#991B1B] shadow-[0_3px_0_0_#FCA5A5]";
                         } else {
                           btnStyle = "bg-white border-[#E5E7EB] text-[#6B7280]";
                         }
                       } else if (isChosen) {
                         btnStyle =
-                          "bg-[#FEF2F2] border-[#B91C1C] text-[#B91C1C] font-bold";
+                          "bg-[#FEF2F2] border-[#B91C1C] text-[#B91C1C] font-extrabold shadow-[0_3px_0_0_#FCA5A5] -translate-y-0.5";
                       }
 
                       return (
@@ -272,9 +276,9 @@ export default function InteractiveQuiz({
                           type="button"
                           disabled={submitted}
                           onClick={() => handleSelect(q.id, optIdx)}
-                          className={`text-left px-4 py-3 rounded-xl border-[1.5px] text-[14px] flex items-center gap-2.5 transition-colors ${btnStyle}`}
+                          className={`text-left px-4 py-3 rounded-2xl border-2 text-[14px] flex items-center gap-2.5 transition-all ${btnStyle}`}
                         >
-                          <span className="w-6 h-6 rounded-full bg-white border border-current/20 text-[12px] font-black flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-white border border-current/25 text-[12px] font-black flex items-center justify-center shrink-0">
                             {OPTION_LETTERS[optIdx]}
                           </span>
                           <span>{opt}</span>
@@ -284,7 +288,7 @@ export default function InteractiveQuiz({
                   </div>
 
                   {submitted && q.explanation && (
-                    <p className="mt-3.5 text-[13px] text-[#4B5563] bg-[#F9FAFB] rounded-lg px-3.5 py-2.5 border border-[#E5E7EB]">
+                    <p className="mt-3.5 text-[13px] text-[#4B5563] bg-[#FAFAFA] rounded-xl px-3.5 py-2.5 border border-[#EFE3E3]">
                       <strong className="text-[#111827]">Explanation:</strong>{" "}
                       {q.explanation}
                     </p>
@@ -295,13 +299,10 @@ export default function InteractiveQuiz({
 
             {!submitted && (
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <p className="text-[13px] font-semibold text-[#4B5563]">
+                <p className="text-[13px] font-bold text-[#4B5563]">
                   Answered {answeredCount} of {questions.length} questions
                 </p>
-                <button
-                  type="submit"
-                  className="px-8 h-12 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] text-white text-[14px] font-bold transition-colors"
-                >
+                <button type="submit" className="tne-btn-primary tne-btn-lg">
                   Submit Quiz &amp; See Score →
                 </button>
               </div>

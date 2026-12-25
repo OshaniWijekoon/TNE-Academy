@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
-import { createSessionCookieOptions, isTeacherAuthenticated } from "@/lib/auth";
-import { updateAcademyData } from "@/lib/store";
+import { getCurrentSession, getTeacherAuthError } from "@/lib/auth";
+import { hashPassword } from "@/lib/password";
+import { updateAcademyData, updateUserPassword } from "@/lib/store";
 import type { ContactSettings } from "@/lib/types";
 
 export async function PUT(request: Request) {
-  if (!(await isTeacherAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const authErr = await getTeacherAuthError();
+  if (authErr) {
+    return NextResponse.json({ error: authErr.error }, { status: authErr.status });
   }
 
+  const session = await getCurrentSession();
   let body: unknown;
   try {
     body = await request.json();
@@ -18,18 +21,27 @@ export async function PUT(request: Request) {
   const payload = body as {
     contact?: Partial<ContactSettings>;
     newPin?: string;
+    newPassword?: string;
   };
 
   const newPinRaw = typeof payload.newPin === "string" ? payload.newPin.trim() : "";
   if (newPinRaw && (newPinRaw.length < 4 || newPinRaw.length > 20)) {
     return NextResponse.json(
-      { error: "New PIN must be between 4 and 20 characters" },
+      { error: "Teacher Access Code must be between 4 and 20 characters" },
+      { status: 400 }
+    );
+  }
+
+  const newPasswordRaw =
+    typeof payload.newPassword === "string" ? payload.newPassword : "";
+  if (newPasswordRaw && newPasswordRaw.length < 6) {
+    return NextResponse.json(
+      { error: "New login password must be at least 6 characters" },
       { status: 400 }
     );
   }
 
   let savedContact: ContactSettings | null = null;
-  let updatedPin = "";
 
   await updateAcademyData((current) => {
     const contact: ContactSettings = payload.contact
@@ -50,24 +62,22 @@ export async function PUT(request: Request) {
       : current.contact;
 
     savedContact = contact;
-    updatedPin = newPinRaw || current.teacherPin;
 
     return {
       ...current,
       contact,
-      teacherPin: updatedPin,
+      teacherPin: newPinRaw || current.teacherPin,
     };
   });
 
-  const response = NextResponse.json({
+  if (newPasswordRaw && session?.userId) {
+    await updateUserPassword(session.userId, hashPassword(newPasswordRaw));
+  }
+
+  return NextResponse.json({
     ok: true,
     contact: savedContact,
     pinChanged: Boolean(newPinRaw),
+    passwordChanged: Boolean(newPasswordRaw),
   });
-
-  if (newPinRaw) {
-    response.cookies.set(createSessionCookieOptions(updatedPin));
-  }
-
-  return response;
 }

@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
-import { isTeacherAuthenticated } from "@/lib/auth";
+import { getTeacherAuthError } from "@/lib/auth";
 import { updateAcademyData } from "@/lib/store";
 import type { SectionId, TimetableSlot } from "@/lib/types";
 
 const ALLOWED_SECTIONS = new Set<SectionId>(["primary", "junior", "olevel"]);
 
 export async function PUT(request: Request) {
-  if (!(await isTeacherAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const authErr = await getTeacherAuthError();
+  if (authErr) {
+    return NextResponse.json({ error: authErr.error }, { status: authErr.status });
   }
 
   let body: unknown;

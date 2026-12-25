@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, MessageCircle, Sparkles } from "lucide-react";
 import type { HomeworkTask } from "@/lib/types";
 
 interface HomeworkSidebarProps {
@@ -55,15 +55,15 @@ export default function HomeworkSidebar({
   const isExternalWa = whatsappUrl.startsWith("https://");
 
   return (
-    <aside className="rounded-[18px] bg-[#F9FAFB] border border-[#E5E7EB] overflow-hidden flex flex-col">
-      <div className="h-2 bg-[#B91C1C]" />
-      <div className="p-7 flex-1 flex flex-col">
-        <div className="pb-4 border-b border-[#E5E7EB] flex items-center justify-between gap-2">
-          <h2 className="text-[13px] font-extrabold text-[#B91C1C] tracking-wide">
+    <aside className="tne-card flex flex-col">
+      <div className="h-2.5 bg-gradient-to-r from-[#DC2626] to-[#B91C1C]" />
+      <div className="p-7 flex-1 flex flex-col bg-[#FFF8F8]/50">
+        <div className="pb-4 border-b-2 border-[#F1E5E5] flex items-center justify-between gap-2">
+          <h2 className="text-[13px] font-black text-[#B91C1C] tracking-wide">
             THIS WEEK&apos;S TASKS
           </h2>
           {hydrated && tasks.length > 0 && (
-            <span className="text-[11px] font-bold text-[#6B7280]">
+            <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#FECACA] text-[11px] font-extrabold text-[#B91C1C]">
               {tasks.filter((t) => completed[t.id]).length}/{tasks.length} done
             </span>
           )}
@@ -71,7 +71,7 @@ export default function HomeworkSidebar({
 
         <div className="mt-5 space-y-3.5 flex-1">
           {tasks.length === 0 ? (
-            <div className="rounded-[12px] bg-white p-5 text-[13px] text-[#6B7280]">
+            <div className="rounded-2xl bg-white border border-[#EFE3E3] p-5 text-[13px] text-[#6B7280]">
               No homework tasks posted for this week yet.
             </div>
           ) : (
@@ -83,14 +83,14 @@ export default function HomeworkSidebar({
                   type="button"
                   onClick={() => toggleTask(task.id)}
                   aria-pressed={checked}
-                  className={`w-full text-left rounded-[12px] bg-white p-[18px] border transition-colors flex items-start gap-3 ${
+                  className={`w-full text-left rounded-2xl bg-white p-[18px] border-2 transition-all flex items-start gap-3 ${
                     checked
-                      ? "border-[#FECACA] bg-[#FEF2F2]/40"
-                      : "border-transparent hover:border-[#E5E7EB]"
+                      ? "border-[#FCA5A5] bg-[#FEF2F2]/60"
+                      : "border-[#EFE3E3] hover:border-[#FECACA]"
                   }`}
                 >
                   <span
-                    className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                    className={`mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors ${
                       checked
                         ? "bg-[#B91C1C] border-[#B91C1C] text-white"
                         : "bg-white border-[#D1D5DB]"
@@ -121,8 +121,9 @@ export default function HomeworkSidebar({
           <button
             type="button"
             onClick={handleStartQuiz}
-            className="w-full h-12 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] transition-colors text-white text-[14px] font-bold flex items-center justify-center"
+            className="tne-btn-primary w-full text-[14px]"
           >
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
             Start Grade {gradeId} Quiz →
           </button>
 
@@ -130,8 +131,9 @@ export default function HomeworkSidebar({
             href={whatsappUrl}
             target={isExternalWa ? "_blank" : undefined}
             rel={isExternalWa ? "noopener noreferrer" : undefined}
-            className="w-full h-[46px] rounded-full bg-white border-[1.5px] border-[#E5E7EB] hover:border-[#FECACA] hover:text-[#B91C1C] transition-colors text-[#111827] text-[14px] font-bold flex items-center justify-center"
+            className="tne-btn-secondary w-full text-[14px]"
           >
+            <MessageCircle className="w-4 h-4 text-[#B91C1C]" aria-hidden="true" />
             Ask Teacher on WhatsApp
           </a>
         </div>

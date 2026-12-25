@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CalendarDays } from "lucide-react";
 import type { GradeData, SectionMeta } from "@/lib/types";
 
 interface SectionHubPageProps {
@@ -39,12 +40,12 @@ export default function SectionHubPage({ section, grades }: SectionHubPageProps)
         {grades.map((grade) => (
           <div
             key={grade.id}
-            className="tne-card tne-card-hover flex flex-col justify-between min-h-[260px]"
+            className="tne-card tne-card-hover flex flex-col justify-between min-h-[268px]"
           >
             <div>
-              <div className="h-2 bg-[#B91C1C]" />
+              <div className="h-2.5 bg-gradient-to-r from-[#DC2626] to-[#B91C1C]" />
               <div className="p-6">
-                <span className="inline-flex items-center px-4 h-[30px] rounded-full bg-[#FEF2F2] text-[#B91C1C] text-[12px] font-extrabold tracking-wide">
+                <span className="inline-flex items-center px-4 h-[30px] rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold tracking-wide">
                   GRADE {grade.paddedId}
                 </span>
                 <h2 className="mt-6 text-[26px] font-black text-[#111827] leading-tight">
@@ -59,7 +60,7 @@ export default function SectionHubPage({ section, grades }: SectionHubPageProps)
             <div className="px-6 pb-6 pt-2">
               <Link
                 href={`/grade/${grade.id}`}
-                className="w-full h-[44px] rounded-full bg-[#B91C1C] hover:bg-[#991B1B] transition-colors text-white text-[14px] font-bold inline-flex items-center justify-center"
+                className="tne-btn-primary w-full text-[14px]"
               >
                 Open Grade {grade.id} →
               </Link>
@@ -69,7 +70,7 @@ export default function SectionHubPage({ section, grades }: SectionHubPageProps)
       </div>
 
       {/* Quick Help Banner */}
-      <section className="mt-14 rounded-[20px] bg-[#FEF2F2] border border-[#FECACA] p-8 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <section className="mt-14 rounded-[22px] bg-[#FEF2F2] border-2 border-[#FECACA] p-8 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="max-w-3xl">
           <h2 className="text-[22px] font-black text-[#111827]">
             Easy Access for Every Student
@@ -81,10 +82,8 @@ export default function SectionHubPage({ section, grades }: SectionHubPageProps)
           </p>
         </div>
 
-        <Link
-          href="/timetable"
-          className="shrink-0 h-12 px-9 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] transition-colors text-white text-[14px] font-bold inline-flex items-center justify-center"
-        >
+        <Link href="/timetable" className="tne-btn-primary shrink-0 text-[14px]">
+          <CalendarDays className="w-4 h-4" aria-hidden="true" />
           View Timetable
         </Link>
       </section>

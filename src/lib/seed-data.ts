@@ -1,4 +1,19 @@
-import type { AcademyData, GradeData, QuizQuestion, SectionId } from "./types";
+import { hashPassword } from "./password";
+import type { AcademyData, GradeData, QuizQuestion, SectionId, UserAccount } from "./types";
+
+export function createDefaultTeacherAccount(): UserAccount {
+  const email =
+    (process.env.TEACHER_EMAIL || "").trim().toLowerCase() || "teacher@tneacademy.com";
+  const password = (process.env.TEACHER_PASSWORD || "").trim() || "teacher123";
+  return {
+    id: "user-teacher-default",
+    role: "teacher",
+    fullName: "TNE Academy Teacher",
+    email,
+    passwordHash: hashPassword(password),
+    createdAt: new Date().toISOString(),
+  };
+}
 
 function makeGradeQuestions(gradeId: number): QuizQuestion[] {
   const bank: Record<number, Omit<QuizQuestion, "id">[]> = {
@@ -520,6 +535,7 @@ export function createSeedData(): AcademyData {
       mode: "Online (Zoom) & Physical Classes",
     },
     quizSubmissions: [],
+    users: [createDefaultTeacherAccount()],
     teacherPin: (process.env.TEACHER_PIN || "").trim() || "1234",
   };
 }

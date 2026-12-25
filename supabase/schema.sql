@@ -22,11 +22,25 @@ create index if not exists idx_quiz_submissions_submitted_at
 create index if not exists idx_quiz_submissions_grade_id
   on public.quiz_submissions (grade_id);
 
--- Lock down both tables with RLS (no public/anon policies).
+-- Student & Teacher accounts table (passwords stored as scrypt hashes only).
+create table if not exists public.users (
+  id text primary key,
+  role text not null check (role in ('student', 'teacher')),
+  full_name text not null,
+  email text not null unique,
+  password_hash text not null,
+  grade_id integer check (grade_id is null or (grade_id >= 1 and grade_id <= 11)),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_users_email on public.users (email);
+
+-- Lock down all tables with RLS (no public/anon policies).
 -- Only Next.js server routes using SUPABASE_SERVICE_ROLE_KEY can read/write them,
--- keeping teacherPin and student quiz attempts private.
+-- keeping teacherPin, password hashes, and student quiz attempts private.
 alter table public.academy_state enable row level security;
 alter table public.quiz_submissions enable row level security;
+alter table public.users enable row level security;
 
 -- Create public Storage bucket for uploaded worksheets and PDFs.
 insert into storage.buckets (id, name, public)

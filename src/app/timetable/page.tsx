@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { MessageCircle } from "lucide-react";
+import { getCurrentSession } from "@/lib/auth";
 import { buildWhatsAppUrl, readPublicAcademyData } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -8,6 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default async function TimetablePage() {
+  const session = await getCurrentSession();
+  if (!session) redirect("/login?next=/timetable");
+
   const data = await readPublicAcademyData();
   const whatsappUrl = buildWhatsAppUrl(
     data.contact,
@@ -34,8 +40,8 @@ export default async function TimetablePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
         {/* Timetable Card */}
         <div className="lg:col-span-7 tne-card flex flex-col">
-          <div className="h-[62px] bg-[#F9FAFB] border-b border-[#E5E7EB] px-7 flex items-center">
-            <h2 className="text-[16px] font-extrabold text-[#111827]">
+          <div className="h-[64px] bg-[#FFF8F8] border-b-2 border-[#F1E5E5] px-7 flex items-center">
+            <h2 className="text-[16px] font-black text-[#111827]">
               Weekly Class Schedule
             </h2>
           </div>
@@ -43,7 +49,7 @@ export default async function TimetablePage() {
           <div className="p-6 sm:p-7 flex-1 flex flex-col">
             <div className="overflow-x-auto flex-1">
               <div className="min-w-[460px]">
-                <div className="grid grid-cols-12 px-4 pb-3 border-b border-[#E5E7EB] text-[12px] font-extrabold text-[#B91C1C] tracking-wide">
+                <div className="grid grid-cols-12 px-4 pb-3 border-b-2 border-[#F1E5E5] text-[12px] font-extrabold text-[#B91C1C] tracking-wide">
                   <div className="col-span-3">DAY</div>
                   <div className="col-span-5">CLASS GROUP</div>
                   <div className="col-span-4">TIME</div>
@@ -52,14 +58,14 @@ export default async function TimetablePage() {
                 <div className="mt-3.5 space-y-3">
                   {data.timetable.map((slot, idx) => {
                     const rowBg = slot.highlighted
-                      ? "bg-[#FEF2F2]"
+                      ? "bg-[#FEF2F2] border-2 border-[#FECACA]"
                       : idx % 2 === 0
-                        ? "bg-[#F9FAFB]"
-                        : "bg-white";
+                        ? "bg-[#FAFAFA] border border-[#EFEFEF]"
+                        : "bg-white border border-[#EFEFEF]";
                     return (
                       <div
                         key={slot.id}
-                        className={`grid grid-cols-12 items-center min-h-[52px] px-4 rounded-[10px] text-[15px] ${rowBg}`}
+                        className={`grid grid-cols-12 items-center min-h-[54px] px-4 rounded-2xl text-[15px] ${rowBg}`}
                       >
                         <div
                           className={`col-span-3 font-extrabold ${
@@ -71,8 +77,8 @@ export default async function TimetablePage() {
                         <div
                           className={`col-span-5 ${
                             slot.highlighted
-                              ? "font-semibold text-[#111827]"
-                              : "text-[#4B5563]"
+                              ? "font-bold text-[#111827]"
+                              : "text-[#4B5563] font-medium"
                           }`}
                         >
                           {slot.classGroup}
@@ -80,7 +86,7 @@ export default async function TimetablePage() {
                         <div
                           className={`col-span-4 ${
                             slot.highlighted
-                              ? "font-extrabold text-[#B91C1C]"
+                              ? "font-black text-[#B91C1C]"
                               : "font-bold text-[#111827]"
                           }`}
                         >
@@ -102,14 +108,14 @@ export default async function TimetablePage() {
         {/* Contact Card */}
         <div
           id="contact"
-          className="lg:col-span-5 rounded-[18px] bg-[#B91C1C] p-9 flex flex-col justify-between text-white scroll-mt-24"
+          className="lg:col-span-5 rounded-[22px] bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] border-2 border-[#991B1B] shadow-[0_18px_36px_-14px_rgba(185,28,28,0.45)] p-9 flex flex-col justify-between text-white scroll-mt-24"
         >
           <div>
             <h2 className="text-[24px] font-black">Contact TNE</h2>
             <p className="mt-2 text-[14px] text-[#FEE2E2]">
               Questions about classes, homework, or joining?
             </p>
-            <div className="my-6 border-t-[1.5px] border-[#DC2626]" />
+            <div className="my-6 border-t-[1.5px] border-white/25" />
 
             <div className="space-y-7">
               <div>
@@ -146,8 +152,9 @@ export default async function TimetablePage() {
             href={isExternalWa ? whatsappUrl : `mailto:${data.contact.email}`}
             target={isExternalWa ? "_blank" : undefined}
             rel={isExternalWa ? "noopener noreferrer" : undefined}
-            className="mt-10 w-full h-12 rounded-full bg-white hover:bg-[#FEF2F2] transition-colors text-[#B91C1C] text-[14px] font-extrabold inline-flex items-center justify-center"
+            className="tne-btn-white mt-10 w-full text-[14px]"
           >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
             {isExternalWa ? "Chat on WhatsApp →" : "Email Teacher to Chat →"}
           </a>
         </div>

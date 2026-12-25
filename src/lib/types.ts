@@ -2,6 +2,8 @@ export type SectionId = "primary" | "junior" | "olevel";
 
 export type StorageMode = "supabase" | "local";
 
+export type UserRole = "student" | "teacher";
+
 export type FolderKey = "notes" | "grammar" | "past_papers";
 
 export interface FolderMeta {
@@ -161,16 +163,46 @@ export interface ContactSettings {
   mode: string;
 }
 
+export interface UserAccount {
+  id: string;
+  role: UserRole;
+  fullName: string;
+  email: string;
+  passwordHash: string;
+  gradeId?: number;
+  createdAt: string;
+}
+
+export interface SessionUser {
+  userId: string;
+  role: UserRole;
+  fullName: string;
+  email: string;
+  gradeId?: number;
+}
+
+export interface PublicUserSummary {
+  id: string;
+  role: UserRole;
+  fullName: string;
+  email: string;
+  gradeId?: number;
+  createdAt: string;
+}
+
 export interface AcademyData {
   notices: NoticeItem[];
   grades: GradeData[];
   timetable: TimetableSlot[];
   contact: ContactSettings;
   quizSubmissions: QuizSubmission[];
+  users: UserAccount[];
   teacherPin: string;
 }
 
-export type PublicAcademyData = Omit<AcademyData, "teacherPin">;
+export type PublicAcademyData = Omit<AcademyData, "teacherPin" | "users"> & {
+  students: PublicUserSummary[];
+};
 
 export function getSectionForGrade(gradeId: number): SectionId {
   if (gradeId <= 5) return "primary";

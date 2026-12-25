@@ -1,8 +1,17 @@
 import { NextResponse } from "next/server";
+import { getCurrentSession } from "@/lib/auth";
 import { appendQuizSubmission } from "@/lib/store";
 import type { QuizSubmission } from "@/lib/types";
 
 export async function POST(request: Request) {
+  const session = await getCurrentSession();
+  if (!session) {
+    return NextResponse.json(
+      { error: "Please sign in to submit your quiz score." },
+      { status: 401 }
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -20,7 +29,7 @@ export async function POST(request: Request) {
   const gradeId = Number(payload.gradeId);
   const score = Number(payload.score);
   const total = Number(payload.total);
-  const studentName = String(payload.studentName ?? "").trim().slice(0, 80);
+  const studentName = String(payload.studentName ?? session.fullName).trim().slice(0, 80);
 
   if (
     !Number.isInteger(gradeId) ||
@@ -38,7 +47,7 @@ export async function POST(request: Request) {
   const submission: QuizSubmission = {
     id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     gradeId,
-    studentName: studentName || "Student",
+    studentName: studentName || session.fullName || "Student",
     score: Math.round(score),
     total: Math.round(total),
     submittedAt: new Date().toISOString(),

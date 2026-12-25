@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getCurrentSession } from "@/lib/auth";
 import { buildWorksheetPdf } from "@/lib/pdf-generator";
 import { readAcademyData } from "@/lib/store";
 import type { FolderKey } from "@/lib/types";
@@ -11,6 +12,14 @@ export async function GET(
   request: Request,
   context: { params: Promise<{ gradeId: string }> }
 ) {
+  const session = await getCurrentSession();
+  if (!session) {
+    return NextResponse.json(
+      { error: "Please sign in to download class worksheets." },
+      { status: 401 }
+    );
+  }
+
   const { gradeId } = await context.params;
   const parsedId = Number(gradeId);
   if (!Number.isInteger(parsedId) || parsedId < 1 || parsedId > 11) {

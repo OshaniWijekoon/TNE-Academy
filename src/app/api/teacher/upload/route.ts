@@ -1,6 +1,6 @@
 import path from "node:path";
 import { NextResponse } from "next/server";
-import { isTeacherAuthenticated } from "@/lib/auth";
+import { getTeacherAuthError } from "@/lib/auth";
 import { formatBytes, updateAcademyData, uploadClassFile } from "@/lib/store";
 import type { ClassFileItem, FolderKey } from "@/lib/types";
 
@@ -20,8 +20,9 @@ const ALLOWED_EXTS = new Set([
 const ALLOWED_FOLDERS = new Set<FolderKey>(["notes", "grammar", "past_papers"]);
 
 export async function POST(request: Request) {
-  if (!(await isTeacherAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const authErr = await getTeacherAuthError();
+  if (authErr) {
+    return NextResponse.json({ error: authErr.error }, { status: authErr.status });
   }
 
   let formData: FormData;

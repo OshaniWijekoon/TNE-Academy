@@ -1,13 +1,18 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createSeedData } from "./seed-data";
+import { createDefaultTeacherAccount, createSeedData } from "./seed-data";
 import {
   isSupabaseConfigured,
   supabaseClearQuizSubmissions,
   supabaseDeleteObject,
   supabaseFetchState,
+  supabaseFindUserByEmail,
+  supabaseFindUserById,
   supabaseInsertQuizSubmission,
+  supabaseInsertUser,
   supabaseListQuizSubmissions,
+  supabaseListUsers,
+  supabaseUpdateUserPassword,
   supabaseUploadObject,
   supabaseUpsertState,
   type AcademyStateRecord,
@@ -17,16 +22,30 @@ import type {
   ClassFileItem,
   ContactSettings,
   PublicAcademyData,
+  PublicUserSummary,
   QuizSubmission,
+  UserAccount,
 } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "academy-data.json");
 
 function extractState(data: AcademyData): AcademyStateRecord {
-  const { quizSubmissions: _subs, ...state } = data;
+  const { quizSubmissions: _subs, users: _users, ...state } = data;
   void _subs;
+  void _users;
   return state;
+}
+
+function ensureTeacherInUsers(users: UserAccount[] | undefined): {
+  users: UserAccount[];
+  changed: boolean;
+} {
+  const list = Array.isArray(users) ? users : [];
+  if (list.some((u) => u.role === "teacher")) {
+    return { users: list, changed: false };
+  }
+  return { users: [createDefaultTeacherAccount(), ...list], changed: true };
 }
 
 async function readLocalAcademyData(): Promise<AcademyData> {
@@ -37,13 +56,17 @@ async function readLocalAcademyData(): Promise<AcademyData> {
     if (!parsed || !Array.isArray(parsed.grades) || parsed.grades.length !== 11) {
       throw new Error("Invalid academy-data.json structure");
     }
-    return parsed;
+    const ensured = ensureTeacherInUsers(parsed.users);
+    const hydrated: AcademyData = { ...parsed, users: ensured.users };
+    if (ensured.changed) {
+      await writeLocalAcademyData(hydrated).catch(() => undefined);
+    }
+    return hydrated;
   } catch {
     const seed = createSeedData();
     try {
       await writeLocalAcademyData(seed);
     } catch {
-      // Read-only filesystem (e.g., Vercel before Supabase env vars are set)
       return seed;
     }
     return seed;
@@ -64,10 +87,21 @@ async function writeLocalAcademyData(data: AcademyData): Promise<void> {
 
 export async function readAcademyData(): Promise<AcademyData> {
   if (isSupabaseConfigured()) {
-    const [state, quizSubmissions] = await Promise.all([
+    const [state, quizSubmissions, rawUsers] = await Promise.all([
       supabaseFetchState(),
       supabaseListQuizSubmissions(200),
+      supabaseListUsers(),
     ]);
+
+    let users = rawUsers;
+    if (!users.some((u) => u.role === "teacher")) {
+      const defaultTeacher = createDefaultTeacherAccount();
+      await supabaseInsertUser(defaultTeacher).catch(() => undefined);
+      users = await supabaseListUsers();
+      if (!users.some((u) => u.role === "teacher")) {
+        users = [defaultTeacher, ...users];
+      }
+    }
 
     if (!state) {
       const seed = createSeedData();
@@ -75,12 +109,14 @@ export async function readAcademyData(): Promise<AcademyData> {
       return {
         ...extractState(seed),
         quizSubmissions,
+        users,
       };
     }
 
     return {
       ...state,
       quizSubmissions,
+      users,
     };
   }
 
@@ -88,9 +124,22 @@ export async function readAcademyData(): Promise<AcademyData> {
 }
 
 export function stripPrivateFields(data: AcademyData): PublicAcademyData {
-  const { teacherPin: _pin, ...publicData } = data;
+  const { teacherPin: _pin, users, ...rest } = data;
   void _pin;
-  return publicData;
+  const students: PublicUserSummary[] = (users || [])
+    .filter((u) => u.role === "student")
+    .map((u) => ({
+      id: u.id,
+      role: u.role,
+      fullName: u.fullName,
+      email: u.email,
+      gradeId: u.gradeId,
+      createdAt: u.createdAt,
+    }));
+  return {
+    ...rest,
+    students,
+  };
 }
 
 export async function readPublicAcademyData(): Promise<PublicAcademyData> {
@@ -113,6 +162,86 @@ export async function updateAcademyData(
   const next = await updater(current);
   await writeAcademyData(next);
   return next;
+}
+
+export async function findUserByEmail(email: string): Promise<UserAccount | null> {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized) return null;
+
+  if (isSupabaseConfigured()) {
+    let user = await supabaseFindUserByEmail(normalized);
+    if (!user) {
+      // Ensure default teacher exists if Supabase users table is brand new
+      const users = await supabaseListUsers();
+      if (!users.some((u) => u.role === "teacher")) {
+        const defaultTeacher = createDefaultTeacherAccount();
+        await supabaseInsertUser(defaultTeacher).catch(() => undefined);
+        if (defaultTeacher.email === normalized) {
+          user = defaultTeacher;
+        }
+      }
+    }
+    return user;
+  }
+
+  const data = await readLocalAcademyData();
+  return data.users.find((u) => u.email.trim().toLowerCase() === normalized) ?? null;
+}
+
+export async function findUserById(userId: string): Promise<UserAccount | null> {
+  if (isSupabaseConfigured()) {
+    return supabaseFindUserById(userId);
+  }
+  const data = await readLocalAcademyData();
+  return data.users.find((u) => u.id === userId) ?? null;
+}
+
+export async function createUserAccount(user: UserAccount): Promise<void> {
+  const normalized: UserAccount = {
+    ...user,
+    email: user.email.trim().toLowerCase(),
+  };
+
+  if (isSupabaseConfigured()) {
+    await supabaseInsertUser(normalized);
+    return;
+  }
+
+  await updateAcademyData((current) => ({
+    ...current,
+    users: [normalized, ...current.users],
+  }));
+}
+
+export async function updateUserPassword(
+  userId: string,
+  passwordHash: string
+): Promise<void> {
+  if (isSupabaseConfigured()) {
+    await supabaseUpdateUserPassword(userId, passwordHash);
+    return;
+  }
+
+  await updateAcademyData((current) => ({
+    ...current,
+    users: current.users.map((u) =>
+      u.id === userId ? { ...u, passwordHash } : u
+    ),
+  }));
+}
+
+export async function listUsersSafe(): Promise<PublicUserSummary[]> {
+  const users = isSupabaseConfigured()
+    ? await supabaseListUsers()
+    : (await readLocalAcademyData()).users;
+  return users.map((u) => ({
+    id: u.id,
+    role: u.role,
+    fullName: u.fullName,
+    email: u.email,
+    gradeId: u.gradeId,
+    createdAt: u.createdAt,
+  }));
 }
 
 export async function appendQuizSubmission(submission: QuizSubmission): Promise<void> {
@@ -205,6 +334,15 @@ export function isSafeHttpUrl(rawUrl: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function isSafeNextPath(rawPath: string | undefined | null): string | null {
+  if (!rawPath) return null;
+  const trimmed = rawPath.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.startsWith("/\\")) {
+    return null;
+  }
+  return trimmed;
 }
 
 export function formatBytes(bytes: number): string {
