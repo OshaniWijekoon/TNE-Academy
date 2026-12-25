@@ -438,15 +438,16 @@ export default function TeacherDashboard({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#F1E5E5]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center px-3 h-7 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[11px] font-extrabold tracking-wide">
-              TEACHER ADMIN
+            <span className="tne-hashtag bg-[#FEF2F2] text-[#DC2626] text-[11px]">
+              #TeacherAdmin
             </span>
             {storageMode === "supabase" ? (
-              <span className="inline-flex items-center px-3 h-7 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold tracking-wide">
+              <span className="inline-flex items-center gap-1.5 px-3 h-7 rounded-lg bg-[#111827] border-2 border-[#111827] text-white text-[11px] font-extrabold tracking-wide">
+                <span className="w-2 h-2 rounded-full bg-[#DC2626]" aria-hidden="true" />
                 Cloud Sync · Supabase
               </span>
             ) : (
-              <span className="inline-flex items-center px-3 h-7 rounded-full bg-[#F3F4F6] border border-[#E5E7EB] text-[#4B5563] text-[11px] font-extrabold tracking-wide">
+              <span className="inline-flex items-center px-3 h-7 rounded-lg bg-white border-2 border-[#111827] text-[#111827] text-[11px] font-extrabold tracking-wide">
                 Local Storage
               </span>
             )}
@@ -480,10 +481,10 @@ export default function TeacherDashboard({
       {toast && (
         <div
           role="status"
-          className={`tne-accordion-open mt-5 rounded-2xl px-4 py-3 text-[13px] font-bold border-2 flex items-center gap-2 ${
+          className={`tne-accordion-open mt-5 rounded-xl px-4 py-3 text-[13px] font-extrabold border-2 flex items-center gap-2 ${
             toast.kind === "ok"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]"
+              ? "bg-[#111827] border-[#111827] shadow-[3px_3px_0_0_#DC2626] text-white"
+              : "bg-[#DC2626] border-[#111827] shadow-[3px_3px_0_0_#111827] text-white"
           }`}
         >
           {toast.kind === "ok" && <CheckCircle2 className="w-4 h-4 shrink-0" />}
@@ -502,7 +503,7 @@ export default function TeacherDashboard({
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-[18px] bg-white/95 border-2 border-[#EFE3E3] p-5 shadow-sm hover:-translate-y-1 hover:border-[#FECACA] transition-all"
+            className="rounded-2xl bg-white border-2 border-[#111827] shadow-[4px_4px_0_0_#111827] p-5 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#DC2626] transition-all"
           >
             <p className="text-[12px] font-bold text-[#6B7280]">{stat.label}</p>
             <p className="mt-1 text-[28px] font-black text-[#111827]">{stat.value}</p>

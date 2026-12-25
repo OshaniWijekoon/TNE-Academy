@@ -27,10 +27,17 @@ export default function ClassFilesBrowser({
   return (
     <div className="tne-card flex flex-col">
       {/* Header */}
-      <div className="bg-[#FFF8F8] border-b-2 border-[#F1E5E5] px-6 sm:px-7 h-[64px] flex items-center justify-between gap-3">
-        <h2 className="text-[16px] font-black text-[#111827] truncate">
-          Class Files · Grade {paddedId}
-        </h2>
+      <div className="bg-[#F7F7F7] border-b-2 border-[#111827] px-6 sm:px-7 h-[64px] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] border border-[#111827]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#111827]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />
+          </div>
+          <h2 className="text-[16px] font-black text-[#111827] truncate">
+            Class Files · Grade {paddedId}
+          </h2>
+        </div>
 
         <div className="flex items-center gap-2 shrink-0">
           {driveFolderUrl && (
@@ -38,13 +45,13 @@ export default function ClassFilesBrowser({
               href={driveFolderUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 px-3 h-[30px] rounded-full bg-white border border-[#E5E7EB] text-[12px] font-bold text-[#111827] hover:border-[#FECACA] hover:text-[#B91C1C] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 px-3 h-[30px] rounded-lg bg-white border-2 border-[#111827] text-[12px] font-extrabold text-[#111827] hover:bg-[#FEF2F2] hover:text-[#DC2626] transition-colors"
             >
               Open Drive
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           )}
-          <span className="inline-flex items-center px-3.5 h-[30px] rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold">
+          <span className="inline-flex items-center px-3 h-[28px] rounded-lg bg-[#111827] text-white text-[11px] font-black">
             Auto-Synced
           </span>
         </div>

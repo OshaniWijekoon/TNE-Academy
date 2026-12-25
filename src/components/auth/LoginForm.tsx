@@ -80,32 +80,32 @@ export default function LoginForm({ initialRole = "student", nextPath }: LoginFo
   return (
     <div className="tne-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
       {/* Left Visual Showcase Panel */}
-      <div className="lg:col-span-6 relative bg-[#FEF2F2] flex flex-col justify-between">
+      <div className="lg:col-span-6 relative bg-[#111827] border-b-2 lg:border-b-0 lg:border-r-2 border-[#111827] flex flex-col justify-between">
         <div className="relative h-64 sm:h-80 lg:h-full min-h-[300px] overflow-hidden">
           <img
             src="/images/tne-learning-outdoor.jpg"
             alt="TN English Academy teacher and student learning together outdoors"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#7F1D1D]/90 via-[#991B1B]/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-[#000000]/20 to-transparent" />
 
-          <div className="absolute top-5 left-5 inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full bg-white/95 border-2 border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold shadow-sm">
-            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+          <div className="absolute top-5 left-5 inline-flex items-center gap-1.5 px-3.5 h-8 rounded-lg bg-white border-2 border-[#111827] shadow-[3px_3px_0_0_#DC2626] text-[#111827] text-[12px] font-black">
+            <GraduationCap className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
             TNE Academy · Grades 1–11
           </div>
 
           <div className="absolute inset-x-5 bottom-5 flex flex-col gap-3">
-            <div className="rounded-2xl bg-white/95 backdrop-blur p-3 border-2 border-white shadow-lg flex items-center gap-3">
+            <div className="rounded-xl bg-white p-3 border-2 border-[#111827] shadow-[4px_4px_0_0_#DC2626] flex items-center gap-3">
               <img
                 src="/images/tne-home-hero.jpg"
                 alt="TNE Academy classroom banner preview"
-                className="w-24 h-14 object-cover rounded-xl border border-[#EFE3E3] shrink-0"
+                className="w-24 h-14 object-cover rounded-lg border border-[#111827]/20 shrink-0"
               />
               <div className="min-w-0">
                 <p className="text-[14px] font-black text-[#111827] leading-snug">
                   Learn · Grow · Imagine
                 </p>
-                <p className="text-[12px] text-[#4B5563] leading-snug">
+                <p className="text-[12px] text-[#374151] leading-snug">
                   Sign in to unlock your class notes, PDFs, homework &amp; quizzes.
                 </p>
               </div>
@@ -117,11 +117,11 @@ export default function LoginForm({ initialRole = "student", nextPath }: LoginFo
       {/* Right Sign-In Form Panel */}
       <div className="lg:col-span-6 p-7 sm:p-10 bg-white">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3.5 h-7 rounded-full bg-[#FEF2F2] text-[#B91C1C] text-[11px] font-extrabold tracking-wide border border-[#FECACA]">
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-            MEMBER LOGIN
+          <span className="tne-hashtag bg-[#FEF2F2] text-[#DC2626] text-[11px]">
+            <Lock className="w-3 h-3" aria-hidden="true" />
+            #MemberLogin
           </span>
-          <Link href="/" className="text-[12px] font-bold text-[#6B7280] hover:text-[#B91C1C]">
+          <Link href="/" className="text-[12px] font-extrabold text-[#111827] hover:text-[#DC2626]">
             ← Back Home
           </Link>
         </div>
@@ -129,14 +129,14 @@ export default function LoginForm({ initialRole = "student", nextPath }: LoginFo
         <h1 className="mt-4 text-[28px] sm:text-[32px] font-black text-[#111827] tracking-tight">
           Welcome Back!
         </h1>
-        <p className="mt-1.5 text-[14px] text-[#4B5563]">
+        <p className="mt-1.5 text-[14px] text-[#374151]">
           Choose Student or Teacher below and sign in to continue.
         </p>
 
         {nextPath && (
-          <div className="mt-4 rounded-2xl bg-[#FEF3C7]/60 border-2 border-[#FDE68A] px-4 py-2.5 text-[13px] font-bold text-[#92400E]">
+          <div className="mt-4 rounded-xl bg-[#FEF2F2] border-2 border-[#111827] shadow-[3px_3px_0_0_#DC2626] px-4 py-2.5 text-[13px] font-bold text-[#111827]">
             Please sign in first to open{" "}
-            <span className="underline">{nextPath}</span>.
+            <span className="text-[#DC2626] underline">{nextPath}</span>.
           </div>
         )}
 

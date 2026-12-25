@@ -4,9 +4,9 @@ export default function NotFound() {
   return (
     <div className="tne-container py-20 text-center">
       <div className="max-w-md mx-auto tne-card">
-        <div className="h-2.5 bg-gradient-to-r from-[#DC2626] to-[#B91C1C]" />
+        <div className="h-2.5 bg-[#DC2626] border-b-2 border-[#111827]" />
         <div className="p-10">
-          <span className="inline-flex items-center px-4 h-7 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold">
+          <span className="tne-hashtag bg-[#FEF2F2] text-[#DC2626] text-[11px]">
             404 · PAGE NOT FOUND
           </span>
           <h1 className="mt-4 text-[28px] font-black text-[#111827]">

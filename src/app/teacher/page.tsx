@@ -23,9 +23,9 @@ export default async function TeacherPage() {
     return (
       <div className="tne-container py-20 text-center">
         <div className="max-w-md mx-auto tne-card">
-          <div className="h-2.5 bg-gradient-to-r from-[#DC2626] to-[#B91C1C]" />
+          <div className="h-2.5 bg-[#DC2626] border-b-2 border-[#111827]" />
           <div className="p-10">
-            <div className="w-14 h-14 rounded-2xl bg-[#FEF2F2] border-2 border-[#FECACA] text-[#B91C1C] flex items-center justify-center mx-auto mb-5">
+            <div className="w-14 h-14 rounded-2xl bg-[#FEF2F2] border-2 border-[#111827] shadow-[3px_3px_0_0_#111827] text-[#DC2626] flex items-center justify-center mx-auto mb-5">
               <ShieldAlert className="w-7 h-7" aria-hidden="true" />
             </div>
             <h1 className="text-[26px] font-black text-[#111827]">

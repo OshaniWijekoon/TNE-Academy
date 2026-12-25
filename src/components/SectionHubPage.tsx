@@ -42,15 +42,15 @@ export default function SectionHubPage({ section, grades }: SectionHubPageProps)
           <MotionReveal key={grade.id} variant="up" delay={idx * 75} className="flex">
             <div className="tne-card tne-card-hover flex flex-col justify-between min-h-[268px] w-full">
               <div>
-                <div className="h-2.5 bg-gradient-to-r from-[#DC2626] to-[#B91C1C]" />
+                <div className="h-2.5 bg-[#DC2626] border-b-2 border-[#111827]" />
                 <div className="p-6">
-                  <span className="inline-flex items-center px-4 h-[30px] rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold tracking-wide">
+                  <span className="tne-hashtag bg-[#FEF2F2] text-[#B91C1C] text-[11px]">
                     GRADE {grade.paddedId}
                   </span>
-                  <h2 className="mt-6 text-[26px] font-black text-[#111827] leading-tight">
+                  <h2 className="mt-5 text-[26px] font-black text-[#111827] leading-tight">
                     {grade.name}
                   </h2>
-                  <p className="mt-2 text-[14px] text-[#4B5563] leading-relaxed">
+                  <p className="mt-2 text-[14px] text-[#374151] leading-relaxed">
                     {grade.shortTopic}
                   </p>
                 </div>
@@ -71,7 +71,7 @@ export default function SectionHubPage({ section, grades }: SectionHubPageProps)
 
       {/* Quick Help Banner */}
       <MotionReveal variant="scale" delay={140}>
-        <section className="mt-14 rounded-[22px] bg-[#FEF2F2] border-2 border-[#FECACA] p-8 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <section className="mt-14 rounded-[22px] bg-[#FEF2F2] border-2 border-[#111827] shadow-[6px_6px_0_0_#111827] p-8 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-3xl">
             <h2 className="text-[22px] font-black text-[#111827]">
               Easy Access for Every Student

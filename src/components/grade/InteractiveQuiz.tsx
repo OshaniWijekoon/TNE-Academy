@@ -93,7 +93,7 @@ export default function InteractiveQuiz({
   return (
     <section
       id="grade-quiz"
-      className="mt-10 rounded-[22px] bg-[#FEF2F2] border-2 border-dashed border-[#FCA5A5] p-7 sm:p-10 scroll-mt-24"
+      className="mt-10 rounded-[22px] bg-[#FEF2F2] border-2 border-[#111827] shadow-[6px_6px_0_0_#111827] p-7 sm:p-10 scroll-mt-24"
     >
       {!started ? (
         <div className="min-h-[130px] flex flex-col items-center justify-center text-center">
@@ -184,7 +184,7 @@ export default function InteractiveQuiz({
                   <p className="mt-1 text-[12px] text-[#6B7280]">Saving your attempt...</p>
                 )}
                 {savedNotice && (
-                  <p className="mt-1 text-[12px] font-semibold text-emerald-700">
+                  <p className="mt-1 text-[12px] font-bold text-[#111827]">
                     {savedNotice}
                   </p>
                 )}
@@ -239,9 +239,9 @@ export default function InteractiveQuiz({
                     {submitted && (
                       <span className="shrink-0">
                         {isCorrect ? (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-600" aria-label="Correct" />
+                          <CheckCircle2 className="w-5 h-5 text-[#111827]" aria-label="Correct" />
                         ) : (
-                          <XCircle className="w-5 h-5 text-[#B91C1C]" aria-label="Incorrect" />
+                          <XCircle className="w-5 h-5 text-[#DC2626]" aria-label="Incorrect" />
                         )}
                       </span>
                     )}
@@ -253,21 +253,21 @@ export default function InteractiveQuiz({
                       const isAnswer = optIdx === q.correctIndex;
 
                       let btnStyle =
-                        "bg-[#FAFAFA] border-[#E5E7EB] text-[#111827] hover:border-[#FCA5A5] shadow-[0_3px_0_0_#E5E7EB]";
+                        "bg-[#FAFAFA] border-[#111827]/25 text-[#111827] hover:border-[#111827] shadow-[2px_2px_0_0_#111827]";
 
                       if (submitted) {
                         if (isAnswer) {
                           btnStyle =
-                            "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold shadow-[0_3px_0_0_#10B981]";
+                            "bg-[#111827] border-[#111827] text-white font-extrabold shadow-[3px_3px_0_0_#DC2626]";
                         } else if (isChosen && !isAnswer) {
                           btnStyle =
-                            "bg-[#FEF2F2] border-[#B91C1C] text-[#991B1B] shadow-[0_3px_0_0_#FCA5A5]";
+                            "bg-[#DC2626] border-[#111827] text-white font-extrabold shadow-[3px_3px_0_0_#111827]";
                         } else {
                           btnStyle = "bg-white border-[#E5E7EB] text-[#6B7280]";
                         }
                       } else if (isChosen) {
                         btnStyle =
-                          "bg-[#FEF2F2] border-[#B91C1C] text-[#B91C1C] font-extrabold shadow-[0_3px_0_0_#FCA5A5] -translate-y-0.5";
+                          "bg-[#FEF2F2] border-[#111827] text-[#DC2626] font-extrabold shadow-[3px_3px_0_0_#DC2626] -translate-y-0.5";
                       }
 
                       return (

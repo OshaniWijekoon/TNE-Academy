@@ -102,12 +102,12 @@ export default function Navbar({ initialUser }: NavbarProps) {
 
   return (
     <>
-      {/* Slim Top Brand & Account Header */}
-      <header className="sticky top-0 z-40 h-16 bg-white/65 backdrop-blur-md border-b border-[#F1E5E5]/80">
+      {/* Clean Editorial Top Bar (Strict Red / White / Black) */}
+      <header className="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b-2 border-[#111827]/10">
         <div className="tne-container h-full flex items-center justify-between gap-3">
           {/* Brand Logo: TNE */}
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
-            <span className="w-[48px] h-[38px] sm:w-[52px] sm:h-[40px] rounded-[13px] bg-gradient-to-b from-[#DC2626] to-[#B91C1C] border-2 border-[#991B1B] shadow-[0_3px_0_0_#7F1D1D] group-hover:-translate-y-0.5 transition-transform flex items-center justify-center text-white text-[16px] sm:text-[17px] font-black tracking-[0.5px]">
+            <span className="w-[48px] h-[38px] sm:w-[52px] sm:h-[40px] rounded-[11px] bg-[#DC2626] border-2 border-[#111827] shadow-[3px_3px_0_0_#111827] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex items-center justify-center text-white text-[16px] sm:text-[17px] font-black tracking-[0.5px]">
               TNE
             </span>
             <span className="flex flex-col leading-tight">
@@ -121,13 +121,13 @@ export default function Navbar({ initialUser }: NavbarProps) {
           </Link>
 
           {/* Right Auth Actions */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             {user ? (
               <>
                 {user.role === "teacher" ? (
                   <Link
                     href="/teacher"
-                    className="tne-btn-primary tne-btn-sm whitespace-nowrap"
+                    className="tne-btn-soft tne-btn-sm whitespace-nowrap"
                   >
                     <GraduationCap className="w-4 h-4" aria-hidden="true" />
                     <span className="hidden sm:inline">Teacher Portal</span>
@@ -159,7 +159,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
               </>
             ) : (
               <>
-                <Link href="/login" className="tne-btn-soft tne-btn-sm whitespace-nowrap">
+                <Link href="/login" className="tne-btn-secondary tne-btn-sm whitespace-nowrap">
                   <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                   Sign In
                 </Link>
@@ -176,7 +176,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
         </div>
       </header>
 
-      {/* Floating Bottom-Center Frosted Glass Navigation Dock */}
+      {/* Floating Bottom-Center Smoked Black Glass Navigation Dock with Red Frame */}
       <nav
         aria-label="Primary floating navigation"
         className="tne-glass-dock tne-dock-rise fixed bottom-4 sm:bottom-5 left-1/2 z-50 max-w-[calc(100vw-1rem)] rounded-full px-1.5 sm:px-2.5 py-1.5 sm:py-2 flex items-center gap-0.5 sm:gap-1.5 overflow-x-auto"

@@ -100,45 +100,45 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
   return (
     <div className="tne-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
       {/* Left Visual Showcase Panel (full classroom banner + benefits) */}
-      <div className="lg:col-span-5 bg-gradient-to-b from-[#DC2626] to-[#991B1B] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+      <div className="lg:col-span-5 bg-[#DC2626] border-b-2 lg:border-b-0 lg:border-r-2 border-[#111827] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3.5 h-7 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold tracking-wide shadow-sm">
-            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 h-7 rounded-lg bg-white border-2 border-[#111827] shadow-[2px_2px_0_0_#111827] text-[#111827] text-[11px] font-black tracking-wide">
+            <GraduationCap className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
             JOIN TNE ACADEMY
           </span>
           <h2 className="mt-4 text-[26px] font-black leading-tight">
             Your Grades 1–11 English Hub Awaits
           </h2>
-          <p className="mt-2 text-[14px] text-[#FEE2E2] leading-relaxed">
+          <p className="mt-2 text-[14px] text-[#FEF2F2] leading-relaxed">
             Create your free account in 30 seconds to open lessons, download printable PDFs,
             and check your English progress.
           </p>
         </div>
 
         {/* Full uncropped classroom banner */}
-        <div className="rounded-[20px] bg-white p-2 border-2 border-white/90 shadow-xl overflow-hidden">
+        <div className="rounded-2xl bg-white p-2 border-2 border-[#111827] shadow-[5px_5px_0_0_#111827] overflow-hidden">
           <img
             src="/images/tne-home-hero.jpg"
             alt="TNE Academy English Academy For Grades 1–11 Join Us"
-            className="w-full h-auto object-contain rounded-[14px] bg-white"
+            className="w-full h-auto object-contain rounded-xl bg-white"
           />
         </div>
 
         <ul className="space-y-3 text-[13.5px] font-bold">
           <li className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-lg bg-[#111827] border border-white/40 flex items-center justify-center shrink-0">
               <FileText className="w-4 h-4 text-white" aria-hidden="true" />
             </span>
             Instant PDF Notes &amp; Past Papers
           </li>
           <li className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-lg bg-[#111827] border border-white/40 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-4 h-4 text-white" aria-hidden="true" />
             </span>
             Weekly Homework Checklist Tracker
           </li>
           <li className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <span className="w-7 h-7 rounded-lg bg-[#111827] border border-white/40 flex items-center justify-center shrink-0">
               <Award className="w-4 h-4 text-white" aria-hidden="true" />
             </span>
             Auto-Graded English Quizzes

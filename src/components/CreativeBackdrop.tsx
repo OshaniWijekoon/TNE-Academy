@@ -4,71 +4,77 @@ export default function CreativeBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Soft warm drifting blobs */}
-      <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#FEE2E2]/60 blur-3xl tne-blob-drift" />
-      <div className="absolute top-12 -right-24 w-80 h-80 rounded-full bg-[#FEF3C7]/65 blur-3xl tne-blob-drift-delayed" />
-      <div className="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-[#FEE2E2]/45 blur-3xl tne-blob-drift" />
-
-      {/* Paper airplane + dashed trail (top-left) */}
+      {/* Top-Left: Red semicircle badge with crisp black outline & open book doodle */}
       <svg
-        className="hidden sm:block absolute top-10 left-[4%] w-24 h-20 text-[#B91C1C]/25 tne-float"
-        viewBox="0 0 120 90"
+        className="hidden md:block absolute top-12 left-[4%] lg:left-[6%] w-24 h-24 tne-float"
+        viewBox="0 0 110 110"
         fill="none"
       >
         <path
-          d="M6 78C26 70 40 50 56 44C70 38 78 30 88 22"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeDasharray="6 6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M110 10L78 24L90 31L96 44L110 10Z"
-          stroke="currentColor"
-          strokeWidth="2.5"
+          d="M12 64C12 37.5 33.5 16 60 16C86.5 16 100 36 100 64H12Z"
+          fill="#DC2626"
+          stroke="#111827"
+          strokeWidth="3.5"
           strokeLinejoin="round"
-          fill="#FEE2E2"
         />
-        <path d="M90 31L110 10" stroke="currentColor" strokeWidth="2" />
-      </svg>
-
-      {/* Twinkling four-point sparkles */}
-      <svg
-        className="absolute top-16 right-[12%] w-8 h-8 text-[#DC2626]/40 tne-twinkle"
-        viewBox="0 0 32 32"
-        fill="currentColor"
-      >
-        <path d="M16 2L19.5 12.5L30 16L19.5 19.5L16 30L12.5 19.5L2 16L12.5 12.5L16 2Z" />
-      </svg>
-
-      <svg
-        className="hidden md:block absolute bottom-16 left-[12%] w-6 h-6 text-[#F59E0B]/55 tne-twinkle-delayed"
-        viewBox="0 0 32 32"
-        fill="currentColor"
-      >
-        <path d="M16 2L19.5 12.5L30 16L19.5 19.5L16 30L12.5 19.5L2 16L12.5 12.5L16 2Z" />
-      </svg>
-
-      {/* Floating open book doodle */}
-      <svg
-        className="hidden lg:block absolute bottom-10 right-[8%] w-16 h-14 text-[#B91C1C]/22 tne-float-delayed"
-        viewBox="0 0 64 52"
-        fill="none"
-      >
-        <path
-          d="M32 14C24 8 12 8 6 12V44C12 40 24 40 32 46C40 40 52 40 58 44V12C52 8 40 8 32 14Z"
-          stroke="currentColor"
+        <rect
+          x="30"
+          y="36"
+          width="48"
+          height="36"
+          rx="8"
+          fill="#FFFFFF"
+          stroke="#111827"
           strokeWidth="3"
-          strokeLinejoin="round"
-          fill="#FEF2F2"
         />
-        <path d="M32 14V46" stroke="currentColor" strokeWidth="2.5" />
+        <path d="M54 36V72" stroke="#111827" strokeWidth="2.5" />
+        <path d="M38 48H48M38 56H46M60 48H70M60 56H68" stroke="#DC2626" strokeWidth="3" strokeLinecap="round" />
+        <text x="55" y="92" textAnchor="middle" fill="#111827" fontSize="14" fontWeight="900">
+          HELLO!
+        </text>
       </svg>
 
-      {/* Subtle ABC letter stamp */}
-      <span className="hidden xl:inline-block absolute top-1/2 left-[2%] -rotate-12 text-[18px] font-black tracking-widest text-[#B91C1C]/15 tne-float">
-        ABC
-      </span>
+      {/* Top-Right: Crisp White & Red triangle sticker */}
+      <svg
+        className="hidden md:block absolute top-10 right-[4%] lg:right-[6%] w-24 h-24 tne-float-delayed"
+        viewBox="0 0 110 110"
+        fill="none"
+      >
+        <polygon
+          points="56,10 100,90 12,90"
+          fill="#FFFFFF"
+          stroke="#111827"
+          strokeWidth="3.5"
+          strokeLinejoin="round"
+        />
+        <polygon
+          points="56,28 84,80 28,80"
+          fill="#FEF2F2"
+          stroke="#DC2626"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="56" cy="56" r="10" fill="#111827" />
+        <path d="M50 56L54 60L62 52" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+
+      {/* Mid-Left: Tilted White/Black ABC stamp */}
+      <div className="hidden lg:flex absolute top-[260px] left-[5%] -rotate-6 w-20 h-20 rounded-2xl bg-white border-[3px] border-[#111827] shadow-[4px_4px_0_0_#DC2626] flex-col items-center justify-center tne-float-delayed">
+        <span className="text-[20px] font-black text-[#111827] leading-none tracking-tight">
+          ABC
+        </span>
+        <span className="mt-1 px-2 py-0.5 rounded bg-[#DC2626] text-white text-[9px] font-black tracking-wider">
+          1–11
+        </span>
+      </div>
+
+      {/* Mid-Right: Solid Black arch badge with crisp White/Red A+ stamp */}
+      <div className="hidden lg:flex absolute top-[250px] right-[5%] rotate-6 w-24 h-20 rounded-t-full rounded-b-2xl bg-[#111827] border-[3px] border-[#111827] shadow-[5px_5px_0_0_#DC2626] flex-col items-center justify-center tne-float">
+        <span className="text-[26px] font-black text-white leading-none">A+</span>
+        <span className="text-[10px] font-extrabold text-[#FEF2F2] tracking-widest mt-0.5">
+          LEARN
+        </span>
+      </div>
     </div>
   );
 }

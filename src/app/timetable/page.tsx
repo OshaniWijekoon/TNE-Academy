@@ -42,10 +42,15 @@ export default async function TimetablePage() {
         {/* Timetable Card */}
         <MotionReveal variant="left" className="lg:col-span-7 flex">
           <div className="tne-card flex flex-col w-full">
-            <div className="h-[64px] bg-[#FFF8F8] border-b-2 border-[#F1E5E5] px-7 flex items-center">
+            <div className="h-[64px] bg-[#F7F7F7] border-b-2 border-[#111827] px-7 flex items-center justify-between">
               <h2 className="text-[16px] font-black text-[#111827]">
                 Weekly Class Schedule
               </h2>
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] border border-[#111827]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#111827]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />
+              </div>
             </div>
 
             <div className="p-6 sm:p-7 flex-1 flex flex-col">
@@ -112,7 +117,7 @@ export default async function TimetablePage() {
         <MotionReveal variant="right" delay={100} className="lg:col-span-5 flex">
           <div
             id="contact"
-            className="w-full rounded-[22px] bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] border-2 border-[#991B1B] shadow-[0_18px_36px_-14px_rgba(185,28,28,0.45)] p-9 flex flex-col justify-between text-white scroll-mt-24"
+            className="w-full rounded-[22px] bg-[#DC2626] border-2 border-[#111827] shadow-[6px_6px_0_0_#111827] p-9 flex flex-col justify-between text-white scroll-mt-24"
           >
           <div>
             <h2 className="text-[24px] font-black">Contact TNE</h2>

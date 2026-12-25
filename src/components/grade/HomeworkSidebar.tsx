@@ -56,14 +56,14 @@ export default function HomeworkSidebar({
 
   return (
     <aside className="tne-card flex flex-col">
-      <div className="h-2.5 bg-gradient-to-r from-[#DC2626] to-[#B91C1C]" />
-      <div className="p-7 flex-1 flex flex-col bg-[#FFF8F8]/50">
-        <div className="pb-4 border-b-2 border-[#F1E5E5] flex items-center justify-between gap-2">
-          <h2 className="text-[13px] font-black text-[#B91C1C] tracking-wide">
+      <div className="h-2.5 bg-[#DC2626] border-b-2 border-[#111827]" />
+      <div className="p-7 flex-1 flex flex-col bg-[#FAFAFA]">
+        <div className="pb-4 border-b-2 border-[#111827]/15 flex items-center justify-between gap-2">
+          <h2 className="text-[13px] font-black text-[#111827] tracking-wide">
             THIS WEEK&apos;S TASKS
           </h2>
           {hydrated && tasks.length > 0 && (
-            <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#FECACA] text-[11px] font-extrabold text-[#B91C1C]">
+            <span className="px-2.5 py-0.5 rounded-lg bg-white border-2 border-[#111827] text-[11px] font-black text-[#DC2626]">
               {tasks.filter((t) => completed[t.id]).length}/{tasks.length} done
             </span>
           )}
