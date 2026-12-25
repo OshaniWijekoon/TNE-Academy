@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import SectionHubPage from "@/components/SectionHubPage";
+import { readPublicAcademyData } from "@/lib/store";
+import { SECTION_METAS } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "O-Level Section (Grades 10–11)",
+};
+
+export default async function OLevelPage() {
+  const data = await readPublicAcademyData();
+  const grades = data.grades.filter((g) => g.section === "olevel");
+  return <SectionHubPage section={SECTION_METAS.olevel} grades={grades} />;
+}
