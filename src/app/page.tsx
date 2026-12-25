@@ -44,7 +44,7 @@ export default async function HomePage() {
               Empower Your English
               <br />
               with{" "}
-              <span className="inline-flex items-center px-3.5 sm:px-5 py-0.5 rounded-2xl bg-[#DC2626] text-white border-[3px] border-[#111827] shadow-[4px_4px_0_0_#111827] align-baseline">
+              <span className="tne-badge-pop inline-flex items-center px-3.5 sm:px-5 py-0.5 rounded-2xl bg-[#DC2626] text-white border-[3px] border-[#111827] shadow-[4px_4px_0_0_#111827] align-baseline">
                 #Grades 1–11
               </span>
               <br />
@@ -273,7 +273,7 @@ export default async function HomePage() {
                 ].map((card) => (
                   <div
                     key={card.g}
-                    className="rounded-2xl bg-white border-2 border-[#111827] shadow-[4px_4px_0_0_#111827] p-4 hover:-translate-y-1 transition-transform"
+                    className="rounded-2xl bg-white border-2 border-[#111827] shadow-[4px_4px_0_0_#111827] p-4 hover:-translate-y-1 hover:shadow-[5px_5px_0_0_#DC2626] transition-all duration-200"
                   >
                     <span className="inline-flex px-2 py-0.5 rounded bg-[#DC2626] text-white text-[10px] font-black">
                       {card.g}
@@ -324,7 +324,7 @@ export default async function HomePage() {
                 ].map((item) => (
                   <div
                     key={item.g}
-                    className="rounded-2xl bg-white border-2 border-[#111827] shadow-[4px_4px_0_0_#111827] p-4 flex items-center justify-between gap-2 hover:-translate-y-1 transition-transform"
+                    className="rounded-2xl bg-white border-2 border-[#111827] shadow-[4px_4px_0_0_#111827] p-4 flex items-center justify-between gap-2 hover:-translate-y-1 hover:shadow-[5px_5px_0_0_#DC2626] transition-all duration-200"
                   >
                     <div>
                       <p className="text-[11px] font-black text-[#DC2626]">{item.g}</p>
@@ -369,7 +369,7 @@ export default async function HomePage() {
                 ].map((box) => (
                   <div
                     key={box.title}
-                    className="rounded-2xl bg-white border-2 border-[#111827] shadow-[4px_4px_0_0_#DC2626] p-4 hover:-translate-y-1 transition-transform"
+                    className="rounded-2xl bg-white border-2 border-[#111827] shadow-[4px_4px_0_0_#DC2626] p-4 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#DC2626] transition-all duration-200"
                   >
                     <span className="inline-flex px-2 py-0.5 rounded bg-[#111827] text-white text-[10px] font-black">
                       {box.tag}
@@ -460,7 +460,7 @@ export default async function HomePage() {
                 ].map((step) => (
                   <div
                     key={step.num}
-                    className="rounded-xl bg-[#FAFAFA] border-2 border-[#111827] p-3.5 flex items-center gap-3.5"
+                    className="rounded-xl bg-[#FAFAFA] border-2 border-[#111827] p-3.5 flex items-center gap-3.5 hover:-translate-y-1 hover:shadow-[4px_4px_0_0_#DC2626] transition-all duration-200"
                   >
                     <span className="w-10 h-10 rounded-lg bg-[#111827] text-white text-[14px] font-black flex items-center justify-center shrink-0">
                       {step.num}

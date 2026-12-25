@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t-2 border-[#111827] min-h-[120px] mt-16 pb-28 sm:pb-32 pt-8 flex items-start">
+    <footer className="bg-white border-t-2 border-[#111827] min-h-[120px] mt-16 py-10 flex items-center">
       <div className="tne-container w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 group">
           <span className="w-[44px] h-[34px] rounded-[9px] bg-[#DC2626] border-2 border-[#111827] shadow-[3px_3px_0_0_#111827] flex items-center justify-center text-white text-[13px] font-black shrink-0 group-hover:-translate-y-0.5 transition-transform">

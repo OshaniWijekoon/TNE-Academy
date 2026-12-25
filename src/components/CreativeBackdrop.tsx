@@ -75,6 +75,48 @@ export default function CreativeBackdrop() {
           LEARN
         </span>
       </div>
+
+      {/* Subtle animated black/red dashed paper-plane flight trail (top-center-right) */}
+      <svg
+        className="hidden lg:block absolute top-[18px] right-[16%] w-40 h-16 opacity-80"
+        viewBox="0 0 160 64"
+        fill="none"
+      >
+        <path
+          d="M6 52C38 48 64 14 106 24C120 27 128 24 134 20"
+          stroke="#111827"
+          strokeWidth="2"
+          strokeDasharray="5 5"
+          strokeLinecap="round"
+          className="tne-dash-flow"
+        />
+        <g className="tne-float">
+          <polygon
+            points="154,12 130,18 139,23 144,32"
+            fill="#DC2626"
+            stroke="#111827"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path d="M139 23L154 12" stroke="#FFFFFF" strokeWidth="1.5" />
+        </g>
+      </svg>
+
+      {/* Subtle animated red dashed curl accent (left-mid) */}
+      <svg
+        className="hidden lg:block absolute top-[156px] left-[13%] w-28 h-14 opacity-70"
+        viewBox="0 0 112 56"
+        fill="none"
+      >
+        <path
+          d="M4 12C28 2 44 42 74 36C90 32 100 22 108 16"
+          stroke="#DC2626"
+          strokeWidth="2.2"
+          strokeDasharray="6 6"
+          strokeLinecap="round"
+          className="tne-dash-flow"
+        />
+      </svg>
     </div>
   );
 }
