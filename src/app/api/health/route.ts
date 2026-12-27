@@ -18,6 +18,8 @@ export async function GET(request: Request) {
           storage,
           env,
           tables: db.tables,
+          httpStatus: db.httpStatus,
+          supabaseError: db.supabaseError,
           hint: db.hint,
         },
         { status: db.ok ? 200 : 503 }

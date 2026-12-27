@@ -8,34 +8,152 @@ interface SupabaseConfig {
   bucket: string;
 }
 
-export function getEnvDiagnostics(): { hasUrl: boolean; hasKey: boolean } {
-  const url = (
-    process.env.SUPABASE_URL ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    ""
-  ).trim();
-  const key = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SECRET_KEY ||
-    ""
-  ).trim();
-  return { hasUrl: Boolean(url), hasKey: Boolean(key) };
+export type SupabaseKeyKind =
+  | "missing"
+  | "sb_secret"
+  | "sb_publishable"
+  | "supabase_access_token"
+  | "jwt_service_role"
+  | "jwt_anon"
+  | "jwt_other"
+  | "invalid_format";
+
+function cleanEnvValue(raw: string | undefined): string {
+  let val = (raw || "").trim();
+  if (
+    val.length >= 2 &&
+    ((val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'")))
+  ) {
+    val = val.slice(1, -1).trim();
+  }
+  return val;
+}
+
+function cleanUrl(raw: string | undefined): string {
+  const val = cleanEnvValue(raw).replace(/\/+$/, "");
+  if (!val) return "";
+  if (!/^https?:\/\//i.test(val)) {
+    return `https://${val}`;
+  }
+  return val;
+}
+
+function cleanKey(raw: string | undefined): string {
+  return cleanEnvValue(raw).replace(/^bearer\s+/i, "").trim();
+}
+
+function inspectSupabaseKey(key: string): {
+  keyKind: SupabaseKeyKind;
+  keyLength: number;
+  hasMaskedChars: boolean;
+  jwtRef?: string;
+} {
+  if (!key) {
+    return { keyKind: "missing", keyLength: 0, hasMaskedChars: false };
+  }
+
+  const hasMaskedChars = /[•*·]/.test(key) || /[^\x20-\x7E]/.test(key);
+  const keyLength = key.length;
+
+  if (key.startsWith("sb_secret_")) {
+    return { keyKind: "sb_secret", keyLength, hasMaskedChars };
+  }
+  if (key.startsWith("sb_publishable_")) {
+    return { keyKind: "sb_publishable", keyLength, hasMaskedChars };
+  }
+  if (key.startsWith("sbp_")) {
+    return { keyKind: "supabase_access_token", keyLength, hasMaskedChars };
+  }
+
+  const parts = key.split(".");
+  if (parts.length === 3 && key.startsWith("eyJ")) {
+    try {
+      const payload = JSON.parse(
+        Buffer.from(parts[1], "base64url").toString("utf8")
+      ) as { role?: unknown; ref?: unknown };
+      const jwtRef = typeof payload.ref === "string" ? payload.ref : undefined;
+      if (payload.role === "service_role") {
+        return { keyKind: "jwt_service_role", keyLength, hasMaskedChars, jwtRef };
+      }
+      if (payload.role === "anon") {
+        return { keyKind: "jwt_anon", keyLength, hasMaskedChars, jwtRef };
+      }
+      return { keyKind: "jwt_other", keyLength, hasMaskedChars, jwtRef };
+    } catch {
+      return { keyKind: "invalid_format", keyLength, hasMaskedChars };
+    }
+  }
+
+  return { keyKind: "invalid_format", keyLength, hasMaskedChars };
+}
+
+function sanitizeSupabaseError(rawBody: string, secretKey: string): string {
+  const trimmed = (rawBody || "").trim();
+  if (!trimmed) return "";
+
+  let extracted = trimmed;
+  try {
+    const parsed = JSON.parse(trimmed) as {
+      message?: unknown;
+      error?: unknown;
+      hint?: unknown;
+      error_description?: unknown;
+    };
+    const parts = [
+      typeof parsed.message === "string" ? parsed.message : "",
+      typeof parsed.error === "string" ? parsed.error : "",
+      typeof parsed.error_description === "string" ? parsed.error_description : "",
+      typeof parsed.hint === "string" ? parsed.hint : "",
+    ].filter(Boolean);
+    if (parts.length > 0) {
+      extracted = parts.join(" — ");
+    }
+  } catch {
+    // Not JSON; keep trimmed raw text
+  }
+
+  const redacted = secretKey ? extracted.split(secretKey).join("[REDACTED]") : extracted;
+  return redacted.slice(0, 200);
+}
+
+export function getEnvDiagnostics(): {
+  hasUrl: boolean;
+  hasKey: boolean;
+  urlHost: string | null;
+  keyKind: SupabaseKeyKind;
+  keyLength: number;
+  hasMaskedChars: boolean;
+} {
+  const url = cleanUrl(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const key = cleanKey(
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY
+  );
+  let urlHost: string | null = null;
+  if (url) {
+    try {
+      urlHost = new URL(url).host;
+    } catch {
+      urlHost = null;
+    }
+  }
+  const keyInfo = inspectSupabaseKey(key);
+  return {
+    hasUrl: Boolean(url),
+    hasKey: Boolean(key),
+    urlHost,
+    keyKind: keyInfo.keyKind,
+    keyLength: keyInfo.keyLength,
+    hasMaskedChars: keyInfo.hasMaskedChars,
+  };
 }
 
 export function getSupabaseConfig(): SupabaseConfig | null {
-  const url = (
-    process.env.SUPABASE_URL ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/+$/, "");
-  const serviceRoleKey = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SECRET_KEY ||
-    ""
-  ).trim();
-  const bucket = (process.env.SUPABASE_STORAGE_BUCKET || "tne-uploads").trim();
+  const url = cleanUrl(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const serviceRoleKey = cleanKey(
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY
+  );
+  const bucket = cleanEnvValue(process.env.SUPABASE_STORAGE_BUCKET) || "tne-uploads";
 
   if (!url || !serviceRoleKey) {
     return null;
@@ -54,12 +172,16 @@ export function getStorageMode(): StorageMode {
 
 function authHeaders(serviceRoleKey: string, extra?: Record<string, string>) {
   const headers: Record<string, string> = {
+    "User-Agent": "tne-academy-server/1.0",
     apikey: serviceRoleKey,
     ...extra,
   };
-  // Supabase's new sb_secret_... keys are non-JWT keys authenticated via `apikey`.
+  // Supabase's new sb_secret_... / sb_publishable_... keys are non-JWT keys authenticated via `apikey`.
   // Legacy service_role JWT keys require `Authorization: Bearer <key>`.
-  if (!serviceRoleKey.startsWith("sb_secret_")) {
+  if (
+    !serviceRoleKey.startsWith("sb_secret_") &&
+    !serviceRoleKey.startsWith("sb_publishable_")
+  ) {
     headers.Authorization = `Bearer ${serviceRoleKey}`;
   }
   return headers;
@@ -72,12 +194,52 @@ export interface SupabaseHealthResult {
     quiz_submissions: boolean;
     users: boolean;
   };
+  httpStatus?: number;
+  supabaseError?: string;
   hint?: string;
 }
 
 export async function supabaseHealthCheck(): Promise<SupabaseHealthResult> {
   const cfg = requireConfig();
-  const checkTable = async (name: string): Promise<{ ok: boolean; status: number; body: string }> => {
+  const keyInfo = inspectSupabaseKey(cfg.serviceRoleKey);
+  const emptyTables = {
+    academy_state: false,
+    quiz_submissions: false,
+    users: false,
+  };
+
+  if (keyInfo.keyKind === "sb_publishable") {
+    return {
+      ok: false,
+      tables: emptyTables,
+      hint: "You pasted the Publishable key (sb_publishable_...) into SUPABASE_SERVICE_ROLE_KEY. Copy the Secret key (sb_secret_...) or Legacy service_role key instead, then Redeploy.",
+    };
+  }
+  if (keyInfo.keyKind === "jwt_anon") {
+    return {
+      ok: false,
+      tables: emptyTables,
+      hint: "You pasted the public 'anon' key into SUPABASE_SERVICE_ROLE_KEY. Copy the Legacy 'service_role' key or Secret key (sb_secret_...) instead, then Redeploy.",
+    };
+  }
+  if (keyInfo.keyKind === "supabase_access_token") {
+    return {
+      ok: false,
+      tables: emptyTables,
+      hint: "You pasted a Supabase Personal Access Token (sbp_...). Copy your project's Secret key (sb_secret_...) or Legacy service_role key from Project Settings -> API Keys.",
+    };
+  }
+
+  let urlHost: string | null = null;
+  try {
+    urlHost = new URL(cfg.url).host;
+  } catch {
+    urlHost = null;
+  }
+
+  const checkTable = async (
+    name: string
+  ): Promise<{ ok: boolean; status: number; body: string }> => {
     try {
       const res = await fetch(`${cfg.url}/rest/v1/${name}?select=id&limit=1`, {
         method: "GET",
@@ -105,21 +267,43 @@ export async function supabaseHealthCheck(): Promise<SupabaseHealthResult> {
 
   const ok = tables.academy_state && tables.quiz_submissions && tables.users;
   let hint: string | undefined;
+  let httpStatus: number | undefined;
+  let supabaseError: string | undefined;
+
   if (!ok) {
-    const statuses = [academy.status, quizzes.status, users.status];
-    if (statuses.includes(401) || statuses.includes(403)) {
+    const checks = [academy, quizzes, users];
+    const firstFailure = checks.find((c) => !c.ok);
+    if (firstFailure) {
+      httpStatus = firstFailure.status;
+      const cleanedErr = sanitizeSupabaseError(firstFailure.body, cfg.serviceRoleKey);
+      supabaseError = cleanedErr || undefined;
+    }
+
+    const statuses = checks.map((c) => c.status);
+    if (keyInfo.hasMaskedChars) {
       hint =
-        "Supabase rejected SUPABASE_SERVICE_ROLE_KEY. Copy the secret / service_role key from Project Settings -> API Keys and redeploy.";
+        "The pasted SUPABASE_SERVICE_ROLE_KEY contains hidden/masked characters. Click the Reveal/eye icon in Supabase API Keys before copying, then Redeploy.";
+    } else if (
+      keyInfo.jwtRef &&
+      urlHost &&
+      urlHost.toLowerCase().endsWith(".supabase.co") &&
+      !urlHost.toLowerCase().startsWith(`${keyInfo.jwtRef.toLowerCase()}.`)
+    ) {
+      hint = `The key belongs to Supabase project '${keyInfo.jwtRef}', which does not match NEXT_PUBLIC_SUPABASE_URL ('${urlHost}').`;
+    } else if (statuses.includes(401) || statuses.includes(403)) {
+      hint = `Supabase rejected SUPABASE_SERVICE_ROLE_KEY (${supabaseError || `HTTP ${httpStatus}`}). Copy the secret / service_role key from Project Settings -> API Keys and redeploy.`;
     } else if (!tables.users && tables.academy_state && tables.quiz_submissions) {
       hint =
         "The 'users' table is missing. Run the public.users SQL block from supabase/schema.sql in Supabase SQL Editor.";
-    } else if (!tables.academy_state || !tables.quiz_submissions || !tables.users) {
+    } else if (statuses.includes(0)) {
+      hint = `Could not connect to Supabase (${supabaseError || "network error"}). Check NEXT_PUBLIC_SUPABASE_URL and redeploy.`;
+    } else {
       hint =
         "One or more tables are missing. Run the full supabase/schema.sql script in Supabase SQL Editor.";
     }
   }
 
-  return { ok, tables, hint };
+  return { ok, tables, httpStatus, supabaseError, hint };
 }
 
 function encodeStoragePath(storagePath: string): string {

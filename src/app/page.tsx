@@ -15,14 +15,22 @@ import {
 import CreativeBackdrop from "@/components/CreativeBackdrop";
 import MotionReveal from "@/components/MotionReveal";
 import { getCurrentSession } from "@/lib/auth";
-import { buildWhatsAppUrl, readPublicAcademyData } from "@/lib/store";
+import { createSeedData } from "@/lib/seed-data";
+import {
+  buildWhatsAppUrl,
+  readPublicAcademyData,
+  stripPrivateFields,
+} from "@/lib/store";
 import { SECTION_METAS } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [data, session] = await Promise.all([
-    readPublicAcademyData(),
+    readPublicAcademyData().catch((err) => {
+      console.error("HomePage falling back to seed data:", err);
+      return stripPrivateFields(createSeedData());
+    }),
     getCurrentSession(),
   ]);
 
