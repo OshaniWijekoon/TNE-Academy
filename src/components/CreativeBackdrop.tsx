@@ -105,7 +105,7 @@ export default function CreativeBackdrop({ variant = "hero" }: CreativeBackdropP
       </svg>
 
       {/* Top-Left tilted handmade paper card ("What's new · Popular Grades") */}
-      <div className="hidden xl:block absolute top-7 -left-4 w-[240px] -rotate-[7deg]">
+      <div className="hidden xl:block absolute top-12 -left-2 w-[240px] -rotate-[7deg]">
         <div className="absolute -inset-2 bg-white/15 border border-white/30 rotate-3" />
         <div className="relative bg-white p-6 border border-[#E6DFDB] shadow-[0_22px_45px_-20px_rgba(28,25,23,0.45)]">
           <p className="font-editorial italic text-[13px] text-[#C41E2A]">
@@ -162,8 +162,8 @@ export default function CreativeBackdrop({ variant = "hero" }: CreativeBackdropP
       </div>
 
       {/* Top-Right tilted gallery photo frame (outdoor learning) + cursive "learn" */}
-      <div className="hidden xl:block absolute top-8 -right-4 w-[258px] rotate-[4deg]">
-        <span className="font-script font-bold text-[52px] text-white leading-none absolute -top-9 -left-11 -rotate-12 drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)]">
+      <div className="hidden xl:block absolute top-14 -right-2 w-[258px] rotate-[4deg]">
+        <span className="font-script font-bold text-[52px] text-white leading-none absolute -top-7 -left-8 -rotate-12 drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)]">
           learn
         </span>
         <div className="bg-white p-2.5 border border-[#E6DFDB] shadow-[0_24px_48px_-20px_rgba(28,25,23,0.48)]">

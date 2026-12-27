@@ -20,16 +20,19 @@ export default function HomeworkSidebar({
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(storageKey);
-      if (saved) {
-        setCompleted(JSON.parse(saved) as Record<string, boolean>);
+    const rafId = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem(storageKey);
+        if (saved) {
+          setCompleted(JSON.parse(saved) as Record<string, boolean>);
+        }
+      } catch {
+        // Ignore storage read errors
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore storage read errors
-    } finally {
-      setHydrated(true);
-    }
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [storageKey]);
 
   const toggleTask = (taskId: string) => {

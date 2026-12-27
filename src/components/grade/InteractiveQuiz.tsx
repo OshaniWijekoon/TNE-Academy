@@ -34,11 +34,23 @@ export default function InteractiveQuiz({
         setStarted(true);
       }
     };
+    const handleHashChange = () => {
+      if (window.location.hash === "#grade-quiz") {
+        setStarted(true);
+      }
+    };
     window.addEventListener("tne:open-quiz", handler);
-    if (window.location.hash === "#grade-quiz") {
-      setStarted(true);
-    }
-    return () => window.removeEventListener("tne:open-quiz", handler);
+    window.addEventListener("hashchange", handleHashChange);
+    const rafId = window.requestAnimationFrame(() => {
+      if (window.location.hash === "#grade-quiz") {
+        setStarted(true);
+      }
+    });
+    return () => {
+      window.removeEventListener("tne:open-quiz", handler);
+      window.removeEventListener("hashchange", handleHashChange);
+      window.cancelAnimationFrame(rafId);
+    };
   }, [gradeId]);
 
   const handleSelect = (questionId: string, optionIdx: number) => {

@@ -297,8 +297,7 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
                 />
               </div>
               <p className="mt-1 font-editorial italic text-[12px] text-[#57534E]">
-                Default setup code: <strong className="text-[#1C1917]">1234</strong> (change
-                anytime in Teacher Portal settings).
+                Enter the private Teacher Access Code provided by your academy administrator.
               </p>
             </div>
           )}

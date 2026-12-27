@@ -45,18 +45,31 @@ export default async function HomePage() {
         <div className="tne-container relative z-10 text-center">
           <MotionReveal variant="up">
             <div className="flex flex-col items-center">
-              {/* Hand-sketched white heart mark */}
+              {/* Hand-sketched white open study book with bookmark ribbon */}
               <svg
                 aria-hidden="true"
-                className="w-8 h-8 mb-4 opacity-90 tne-float"
-                viewBox="0 0 36 34"
+                className="w-11 h-9 mb-4 opacity-95 tne-float"
+                viewBox="0 0 48 38"
                 fill="none"
               >
                 <path
-                  d="M18 30 C18 30 4 21 4 11.5 C4 7 7.5 4 11.5 4 C14.5 4 16.8 5.8 18 8.2 C19.2 5.8 21.5 4 24.5 4 C28.5 4 32 7 32 11.5 C32 21 18 30 18 30 Z"
+                  d="M24 9 C19 6 11 5.5 4 8 L4 29 C11 26.5 19 27 24 30 C29 27 37 26.5 44 29 L44 8 C37 5.5 29 6 24 9 Z"
                   stroke="#FFFFFF"
-                  strokeWidth="2.4"
+                  strokeWidth="2.1"
+                  strokeLinejoin="round"
+                />
+                <path d="M24 9 L24 30" stroke="#FFFFFF" strokeWidth="1.9" />
+                <path
+                  d="M10 14 H19 M10 19 H18 M10 24 H16 M29 14 H38 M29 19 H37 M29 24 H35"
+                  stroke="#FFFFFF"
+                  strokeOpacity="0.8"
+                  strokeWidth="1.6"
                   strokeLinecap="round"
+                />
+                <path
+                  d="M21 30 L21 36 L24 33.8 L27 36 L27 30"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.7"
                   strokeLinejoin="round"
                 />
               </svg>

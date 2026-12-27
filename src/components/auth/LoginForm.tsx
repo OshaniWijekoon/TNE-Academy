@@ -279,13 +279,8 @@ export default function LoginForm({ initialRole = "student", nextPath }: LoginFo
         </form>
 
         {roleTab === "teacher" && (
-          <div className="mt-5 rounded-none bg-[#FBF8F6] border border-[#E6DFDB] px-4 py-3 font-editorial text-[12.5px] text-[#57534E]">
-            <strong className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-[#1C1917]">
-              Default Teacher Login:
-            </strong>{" "}
-            <code className="text-[#C41E2A] font-semibold">teacher@tneacademy.com</code> /{" "}
-            <code className="text-[#C41E2A] font-semibold">teacher123</code> (change anytime in
-            Teacher Portal settings).
+          <div className="mt-5 rounded-none bg-[#FBF8F6] border border-[#E6DFDB] px-4 py-3 font-editorial italic text-[12.5px] text-[#57534E]">
+            Teachers: sign in with your registered academy teacher email and password.
           </div>
         )}
 

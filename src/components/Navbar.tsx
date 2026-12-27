@@ -76,24 +76,26 @@ interface NavbarProps {
 export default function Navbar({ initialUser }: NavbarProps) {
   const pathname = usePathname() || "/";
   const router = useRouter();
-  const [user, setUser] = useState<SessionUser | null>(initialUser);
+  const [loggedOutUserId, setLoggedOutUserId] = useState<string | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuState, setMenuState] = useState<{ path: string; id: string | null }>({
+    path: pathname,
+    id: null,
+  });
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
 
+  const user =
+    initialUser && initialUser.userId !== loggedOutUserId ? initialUser : null;
+  const openMenu = menuState.path === pathname ? menuState.id : null;
+  const mobileOpen = mobileOpenPath === pathname;
+  const setOpenMenu = (id: string | null) => setMenuState({ path: pathname, id });
+  const toggleMobileOpen = () =>
+    setMobileOpenPath((prev) => (prev === pathname ? null : pathname));
+
   const navRef = useRef<HTMLElement | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    setUser(initialUser);
-  }, [initialUser]);
-
-  useEffect(() => {
-    setOpenMenu(null);
-    setMobileOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const updateScroll = () => {
@@ -119,13 +121,13 @@ export default function Navbar({ initialUser }: NavbarProps) {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
-        setOpenMenu(null);
+        setMenuState((prev) => (prev.id === null ? prev : { ...prev, id: null }));
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpenMenu(null);
-        setMobileOpen(false);
+        setMenuState((prev) => (prev.id === null ? prev : { ...prev, id: null }));
+        setMobileOpenPath(null);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -157,7 +159,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
   const handleHoverClose = () => {
     clearCloseTimer();
     closeTimerRef.current = setTimeout(() => {
-      setOpenMenu(null);
+      setMenuState((prev) => (prev.id === null ? prev : { ...prev, id: null }));
     }, 150);
   };
 
@@ -165,8 +167,9 @@ export default function Navbar({ initialUser }: NavbarProps) {
     setLoggingOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
-      setUser(null);
-      setMobileOpen(false);
+      setLoggedOutUserId(user?.userId ?? "__out__");
+      setMobileOpenPath(null);
+      setOpenMenu(null);
       router.push("/");
       router.refresh();
     } finally {
@@ -393,7 +396,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
         {/* Mobile Menu Button (0px Square) */}
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={toggleMobileOpen}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           className="lg:hidden w-10 h-10 rounded-none bg-white border border-[#1C1917] hover:bg-[#C41E2A] hover:border-[#C41E2A] hover:text-white transition-colors flex items-center justify-center text-[#1C1917] shrink-0"
