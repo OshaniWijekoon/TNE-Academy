@@ -28,9 +28,9 @@ export default async function LoginPage({
   }
 
   return (
-    <div className="relative py-10 sm:py-14 overflow-hidden">
-      <CreativeBackdrop />
-      <div className="tne-container relative max-w-[1060px]">
+    <div className="relative bg-[#FBF8F6] py-12 sm:py-16 overflow-hidden">
+      <CreativeBackdrop variant="light" />
+      <div className="tne-container relative z-10 max-w-[1060px]">
         <MotionReveal variant="scale">
           <LoginForm initialRole={initialRole} nextPath={safeNext} />
         </MotionReveal>

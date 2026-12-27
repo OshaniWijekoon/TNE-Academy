@@ -98,48 +98,48 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
   };
 
   return (
-    <div className="tne-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-      {/* Left Visual Showcase Panel (full classroom banner + benefits) */}
-      <div className="lg:col-span-5 bg-[#DC2626] border-b-2 lg:border-b-0 lg:border-r-2 border-[#111827] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+    <div className="tne-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden border-t-[3px] border-t-[#C41E2A]">
+      {/* Left Crimson Chalk-Doodle Showcase Panel */}
+      <div className="lg:col-span-5 tne-crimson-canvas border-b lg:border-b-0 lg:border-r border-[#E6DFDB] text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3.5 h-7 rounded-lg bg-white border-2 border-[#111827] shadow-[2px_2px_0_0_#111827] text-[#111827] text-[11px] font-black tracking-wide">
-            <GraduationCap className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
-            JOIN TNE ACADEMY
+          <span className="inline-flex items-center gap-2 px-3 h-7 rounded-none bg-white text-[#C41E2A] text-[10px] font-bold uppercase tracking-[0.14em]">
+            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+            Join TNE Academy
           </span>
-          <h2 className="mt-4 text-[26px] font-black leading-tight">
+          <h2 className="mt-5 font-display text-[26px] font-extrabold leading-tight tracking-tight">
             Your Grades 1–11 English Hub Awaits
           </h2>
-          <p className="mt-2 text-[14px] text-[#FEF2F2] leading-relaxed">
+          <p className="mt-2.5 font-editorial text-[14.5px] text-white/90 leading-relaxed">
             Create your free account in 30 seconds to open lessons, download printable PDFs,
             and check your English progress.
           </p>
         </div>
 
-        {/* Full uncropped classroom banner */}
-        <div className="rounded-2xl bg-white p-2 border-2 border-[#111827] shadow-[5px_5px_0_0_#111827] overflow-hidden">
+        {/* Full uncropped classroom banner in crisp 0px white gallery mat */}
+        <div className="rounded-none bg-white p-2.5 border border-[#E6DFDB] shadow-[0_18px_36px_-18px_rgba(28,25,23,0.45)]">
           <img
             src="/images/tne-home-hero.jpg"
             alt="TNE Academy English Academy For Grades 1–11 Join Us"
-            className="w-full h-auto object-contain rounded-xl bg-white"
+            className="w-full h-auto object-contain bg-white"
           />
         </div>
 
-        <ul className="space-y-3 text-[13.5px] font-bold">
-          <li className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-lg bg-[#111827] border border-white/40 flex items-center justify-center shrink-0">
-              <FileText className="w-4 h-4 text-white" aria-hidden="true" />
+        <ul className="space-y-3 text-[13px] font-semibold">
+          <li className="flex items-center gap-3">
+            <span className="w-7 h-7 rounded-none bg-white/15 border border-white/40 flex items-center justify-center shrink-0">
+              <FileText className="w-3.5 h-3.5 text-white" aria-hidden="true" />
             </span>
             Instant PDF Notes &amp; Past Papers
           </li>
-          <li className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-lg bg-[#111827] border border-white/40 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-4 h-4 text-white" aria-hidden="true" />
+          <li className="flex items-center gap-3">
+            <span className="w-7 h-7 rounded-none bg-white/15 border border-white/40 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-3.5 h-3.5 text-white" aria-hidden="true" />
             </span>
             Weekly Homework Checklist Tracker
           </li>
-          <li className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-lg bg-[#111827] border border-white/40 flex items-center justify-center shrink-0">
-              <Award className="w-4 h-4 text-white" aria-hidden="true" />
+          <li className="flex items-center gap-3">
+            <span className="w-7 h-7 rounded-none bg-white/15 border border-white/40 flex items-center justify-center shrink-0">
+              <Award className="w-3.5 h-3.5 text-white" aria-hidden="true" />
             </span>
             Auto-Graded English Quizzes
           </li>
@@ -149,33 +149,34 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
       {/* Right Sign-Up Form Panel */}
       <div className="lg:col-span-7 p-7 sm:p-10 bg-white">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3.5 h-7 rounded-full bg-[#FEF2F2] text-[#B91C1C] text-[11px] font-extrabold tracking-wide border border-[#FECACA]">
-            CREATE ACCOUNT
-          </span>
-          <Link href="/" className="text-[12px] font-bold text-[#6B7280] hover:text-[#B91C1C]">
+          <p className="tne-eyebrow">Create Account</p>
+          <Link
+            href="/"
+            className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#57534E] hover:text-[#C41E2A] transition-colors"
+          >
             ← Back Home
           </Link>
         </div>
 
-        <h1 className="mt-3.5 text-[28px] sm:text-[32px] font-black text-[#111827] tracking-tight">
+        <h1 className="mt-2.5 font-display text-[28px] sm:text-[32px] font-extrabold text-[#1C1917] tracking-tight">
           Join TN English Academy
         </h1>
-        <p className="mt-1 text-[14px] text-[#4B5563]">
+        <p className="mt-1 font-editorial text-[14.5px] text-[#57534E]">
           Pick your account type below to get started right away.
         </p>
 
-        {/* Account Type Switcher */}
+        {/* Account Type Switcher (0px Square) */}
         <div className="mt-5 grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => setRole("student")}
             className={
               role === "student"
-                ? "tne-btn-primary w-full text-[13.5px]"
-                : "tne-btn-secondary w-full text-[13.5px]"
+                ? "tne-btn-primary tne-btn-sm w-full"
+                : "tne-btn-secondary tne-btn-sm w-full"
             }
           >
-            <BookOpen className="w-4 h-4" aria-hidden="true" />
+            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
             Student Account
           </button>
           <button
@@ -183,11 +184,11 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
             onClick={() => setRole("teacher")}
             className={
               role === "teacher"
-                ? "tne-btn-primary w-full text-[13.5px]"
-                : "tne-btn-secondary w-full text-[13.5px]"
+                ? "tne-btn-primary tne-btn-sm w-full"
+                : "tne-btn-secondary tne-btn-sm w-full"
             }
           >
-            <GraduationCap className="w-4 h-4" aria-hidden="true" />
+            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
             Teacher Account
           </button>
         </div>
@@ -197,13 +198,13 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
             <div>
               <label
                 htmlFor="signup-name"
-                className="block text-[13px] font-extrabold text-[#111827] mb-1.5"
+                className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#1C1917] mb-1.5"
               >
                 Full Name
               </label>
               <div className="relative">
                 <User
-                  className="w-4 h-4 text-[#9CA3AF] absolute left-4 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -215,7 +216,7 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g., Amaya Perera"
-                  className="w-full h-11 pl-11 pr-3 rounded-2xl border-2 border-[#E5E7EB] bg-[#FAFAFA] text-[14px] font-semibold focus:border-[#B91C1C] focus:bg-white outline-none"
+                  className="w-full h-11 pl-10 pr-3 rounded-none border border-[#DCD4D0] bg-[#FBF8F6] text-[14px] font-medium focus:border-[#C41E2A] focus:bg-white outline-none transition-colors"
                 />
               </div>
             </div>
@@ -223,13 +224,13 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
             <div>
               <label
                 htmlFor="signup-email"
-                className="block text-[13px] font-extrabold text-[#111827] mb-1.5"
+                className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#1C1917] mb-1.5"
               >
                 Email Address
               </label>
               <div className="relative">
                 <Mail
-                  className="w-4 h-4 text-[#9CA3AF] absolute left-4 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -241,7 +242,7 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full h-11 pl-11 pr-3 rounded-2xl border-2 border-[#E5E7EB] bg-[#FAFAFA] text-[14px] font-semibold focus:border-[#B91C1C] focus:bg-white outline-none"
+                  className="w-full h-11 pl-10 pr-3 rounded-none border border-[#DCD4D0] bg-[#FBF8F6] text-[14px] font-medium focus:border-[#C41E2A] focus:bg-white outline-none transition-colors"
                 />
               </div>
             </div>
@@ -249,7 +250,7 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
 
           {role === "student" ? (
             <div>
-              <label className="block text-[13px] font-extrabold text-[#111827] mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#1C1917] mb-2">
                 Pick Your Grade
               </label>
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
@@ -260,10 +261,10 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
                       key={num}
                       type="button"
                       onClick={() => setGradeId(num)}
-                      className={`h-10 rounded-xl border-2 text-[13px] font-extrabold transition-all ${
+                      className={`h-10 rounded-none border text-[12px] font-bold tracking-[0.06em] transition-colors ${
                         selected
-                          ? "bg-[#B91C1C] border-[#991B1B] text-white shadow-[0_3px_0_0_#7F1D1D] -translate-y-0.5"
-                          : "bg-white border-[#EFE3E3] text-[#111827] hover:border-[#FCA5A5] hover:text-[#B91C1C]"
+                          ? "bg-[#C41E2A] border-[#C41E2A] text-white"
+                          : "bg-white border-[#DCD4D0] text-[#1C1917] hover:border-[#C41E2A] hover:text-[#C41E2A]"
                       }`}
                     >
                       G{num}
@@ -276,13 +277,13 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
             <div>
               <label
                 htmlFor="signup-teacher-code"
-                className="block text-[13px] font-extrabold text-[#111827] mb-1.5"
+                className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#1C1917] mb-1.5"
               >
                 Teacher Access Code
               </label>
               <div className="relative">
                 <KeyRound
-                  className="w-4 h-4 text-[#9CA3AF] absolute left-4 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -292,11 +293,11 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
                   value={teacherCode}
                   onChange={(e) => setTeacherCode(e.target.value)}
                   placeholder="Enter academy Teacher Access Code"
-                  className="w-full h-11 pl-11 pr-3 rounded-2xl border-2 border-[#E5E7EB] bg-[#FAFAFA] text-[14px] font-semibold focus:border-[#B91C1C] focus:bg-white outline-none"
+                  className="w-full h-11 pl-10 pr-3 rounded-none border border-[#DCD4D0] bg-[#FBF8F6] text-[14px] font-medium focus:border-[#C41E2A] focus:bg-white outline-none transition-colors"
                 />
               </div>
-              <p className="mt-1 text-[11.5px] text-[#6B7280]">
-                Default setup code: <strong className="text-[#111827]">1234</strong> (change
+              <p className="mt-1 font-editorial italic text-[12px] text-[#57534E]">
+                Default setup code: <strong className="text-[#1C1917]">1234</strong> (change
                 anytime in Teacher Portal settings).
               </p>
             </div>
@@ -306,13 +307,13 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
             <div>
               <label
                 htmlFor="signup-password"
-                className="block text-[13px] font-extrabold text-[#111827] mb-1.5"
+                className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#1C1917] mb-1.5"
               >
                 Password
               </label>
               <div className="relative">
                 <Lock
-                  className="w-4 h-4 text-[#9CA3AF] absolute left-4 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -325,13 +326,13 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 6 characters"
-                  className="w-full h-11 pl-11 pr-10 rounded-2xl border-2 border-[#E5E7EB] bg-[#FAFAFA] text-[14px] font-semibold focus:border-[#B91C1C] focus:bg-white outline-none"
+                  className="w-full h-11 pl-10 pr-10 rounded-none border border-[#DCD4D0] bg-[#FBF8F6] text-[14px] font-medium focus:border-[#C41E2A] focus:bg-white outline-none transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((p) => !p)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#6B7280] hover:text-[#B91C1C]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-none text-[#57534E] hover:text-[#C41E2A]"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -345,13 +346,13 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
             <div>
               <label
                 htmlFor="signup-confirm"
-                className="block text-[13px] font-extrabold text-[#111827] mb-1.5"
+                className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#1C1917] mb-1.5"
               >
                 Confirm Password
               </label>
               <div className="relative">
                 <Lock
-                  className="w-4 h-4 text-[#9CA3AF] absolute left-4 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -364,22 +365,22 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repeat password"
-                  className="w-full h-11 pl-11 pr-3 rounded-2xl border-2 border-[#E5E7EB] bg-[#FAFAFA] text-[14px] font-semibold focus:border-[#B91C1C] focus:bg-white outline-none"
+                  className="w-full h-11 pl-10 pr-3 rounded-none border border-[#DCD4D0] bg-[#FBF8F6] text-[14px] font-medium focus:border-[#C41E2A] focus:bg-white outline-none transition-colors"
                 />
               </div>
             </div>
           </div>
 
-          <label className="flex items-start gap-3 rounded-2xl bg-[#FFF7F7] border border-[#FECACA] px-4 py-3 cursor-pointer">
+          <label className="flex items-start gap-3 rounded-none bg-[#FDF4F4] border border-[#EBC8CB] px-4 py-3 cursor-pointer">
             <input
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="mt-1 w-4 h-4 accent-[#B91C1C] shrink-0"
+              className="mt-1 w-4 h-4 accent-[#C41E2A] shrink-0 rounded-none"
             />
-            <span className="text-[12.5px] leading-snug text-[#4B5563]">
-              <strong className="text-[#111827] inline-flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
+            <span className="font-editorial text-[12.5px] leading-snug text-[#57534E]">
+              <strong className="font-display text-[12px] font-bold text-[#1C1917] inline-flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#C41E2A]" aria-hidden="true" />
                 Keep me signed in on this device
               </strong>
               <br />
@@ -388,7 +389,7 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
           </label>
 
           {error && (
-            <p className="text-[13px] font-bold text-[#B91C1C] bg-[#FEF2F2] border-2 border-[#FECACA] rounded-2xl px-4 py-2.5">
+            <p className="rounded-none text-[13px] font-semibold text-[#C41E2A] bg-[#FDF4F4] border border-[#C41E2A] border-l-[3px] px-4 py-2.5">
               {error}
             </p>
           )}
@@ -402,9 +403,12 @@ export default function SignupForm({ initialRole = "student" }: SignupFormProps)
           </button>
         </form>
 
-        <p className="mt-5 text-center text-[13.5px] font-semibold text-[#4B5563]">
+        <p className="mt-5 text-center font-editorial text-[14px] text-[#57534E]">
           Already have an account?{" "}
-          <Link href="/login" className="text-[#B91C1C] font-extrabold hover:underline">
+          <Link
+            href="/login"
+            className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-[#C41E2A] hover:underline"
+          >
             Sign in here →
           </Link>
         </p>

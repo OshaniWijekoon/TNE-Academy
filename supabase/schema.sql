@@ -53,3 +53,9 @@ create policy "Public read tne-uploads"
   on storage.objects
   for select
   using (bucket_id = 'tne-uploads');
+
+-- Ensure server-side service_role has explicit table privileges (required on newer Supabase projects).
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.academy_state to service_role;
+grant select, insert, update, delete on table public.quiz_submissions to service_role;
+grant select, insert, update, delete on table public.users to service_role;

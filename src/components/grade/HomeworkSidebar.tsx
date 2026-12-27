@@ -55,23 +55,25 @@ export default function HomeworkSidebar({
   const isExternalWa = whatsappUrl.startsWith("https://");
 
   return (
-    <aside className="tne-card flex flex-col">
-      <div className="h-2.5 bg-[#DC2626] border-b-2 border-[#111827]" />
-      <div className="p-7 flex-1 flex flex-col bg-[#FAFAFA]">
-        <div className="pb-4 border-b-2 border-[#111827]/15 flex items-center justify-between gap-2">
-          <h2 className="text-[13px] font-black text-[#111827] tracking-wide">
-            THIS WEEK&apos;S TASKS
-          </h2>
+    <aside className="tne-card border-t-[3px] border-t-[#C41E2A] flex flex-col">
+      <div className="p-7 flex-1 flex flex-col bg-[#FBF8F6]">
+        <div className="pb-4 border-b border-[#E6DFDB] flex items-center justify-between gap-2">
+          <div>
+            <p className="font-editorial italic text-[12px] text-[#C41E2A]">Checklist</p>
+            <h2 className="font-display text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#1C1917]">
+              This Week&apos;s Tasks
+            </h2>
+          </div>
           {hydrated && tasks.length > 0 && (
-            <span className="px-2.5 py-0.5 rounded-lg bg-white border-2 border-[#111827] text-[11px] font-black text-[#DC2626]">
+            <span className="px-2.5 py-1 rounded-none bg-white border border-[#EBC8CB] text-[10.5px] font-bold text-[#C41E2A] uppercase tracking-[0.08em]">
               {tasks.filter((t) => completed[t.id]).length}/{tasks.length} done
             </span>
           )}
         </div>
 
-        <div className="mt-5 space-y-3.5 flex-1">
+        <div className="mt-5 space-y-3 flex-1">
           {tasks.length === 0 ? (
-            <div className="rounded-2xl bg-white border border-[#EFE3E3] p-5 text-[13px] text-[#6B7280]">
+            <div className="rounded-none bg-white border border-[#E6DFDB] p-5 font-editorial italic text-[13.5px] text-[#57534E]">
               No homework tasks posted for this week yet.
             </div>
           ) : (
@@ -83,17 +85,17 @@ export default function HomeworkSidebar({
                   type="button"
                   onClick={() => toggleTask(task.id)}
                   aria-pressed={checked}
-                  className={`w-full text-left rounded-2xl bg-white p-[18px] border-2 transition-all flex items-start gap-3 ${
+                  className={`w-full text-left rounded-none bg-white p-4 border transition-colors flex items-start gap-3 cursor-pointer ${
                     checked
-                      ? "border-[#FCA5A5] bg-[#FEF2F2]/60"
-                      : "border-[#EFE3E3] hover:border-[#FECACA]"
+                      ? "border-[#C41E2A] bg-[#FDF4F4]"
+                      : "border-[#E6DFDB] hover:border-[#C41E2A]"
                   }`}
                 >
                   <span
-                    className={`mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${
+                    className={`mt-0.5 w-5 h-5 rounded-none border flex items-center justify-center shrink-0 transition-colors ${
                       checked
-                        ? "bg-[#B91C1C] border-[#B91C1C] text-white scale-110"
-                        : "bg-white border-[#D1D5DB] scale-100"
+                        ? "bg-[#C41E2A] border-[#C41E2A] text-white"
+                        : "bg-white border-[#C8BEBA]"
                     }`}
                   >
                     {checked && <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />}
@@ -101,13 +103,13 @@ export default function HomeworkSidebar({
 
                   <div className="min-w-0">
                     <p
-                      className={`text-[15px] font-extrabold leading-snug ${
-                        checked ? "text-[#6B7280] line-through" : "text-[#111827]"
+                      className={`font-display text-[14px] font-bold leading-snug ${
+                        checked ? "text-[#57534E] line-through" : "text-[#1C1917]"
                       }`}
                     >
                       {task.title}
                     </p>
-                    <p className="mt-1 text-[13px] text-[#4B5563] leading-relaxed">
+                    <p className="mt-1 font-editorial text-[13px] text-[#57534E] leading-relaxed">
                       {task.description}
                     </p>
                   </div>
@@ -117,13 +119,13 @@ export default function HomeworkSidebar({
           )}
         </div>
 
-        <div className="mt-8 space-y-3.5">
+        <div className="mt-7 space-y-3">
           <button
             type="button"
             onClick={handleStartQuiz}
-            className="tne-btn-primary w-full text-[14px]"
+            className="tne-btn-primary tne-btn-sm w-full"
           >
-            <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
+            <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
             Start Grade {gradeId} Quiz →
           </button>
 
@@ -131,9 +133,9 @@ export default function HomeworkSidebar({
             href={whatsappUrl}
             target={isExternalWa ? "_blank" : undefined}
             rel={isExternalWa ? "noopener noreferrer" : undefined}
-            className="tne-btn-secondary w-full text-[14px]"
+            className="tne-btn-secondary tne-btn-sm w-full"
           >
-            <MessageCircle className="w-4 h-4 text-[#B91C1C]" aria-hidden="true" />
+            <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
             Ask Teacher on WhatsApp
           </a>
         </div>

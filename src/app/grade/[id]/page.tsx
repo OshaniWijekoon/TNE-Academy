@@ -55,75 +55,84 @@ export default async function GradeDetailPage(context: {
   );
 
   return (
-    <div className="tne-container pt-10 pb-8">
-      {/* Hero Header Strip */}
-      <MotionReveal variant="up">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
-          <div>
-            <nav aria-label="Breadcrumb" className="text-[13px] font-semibold text-[#6B7280] mb-3.5">
-              <Link href="/" className="hover:text-[#B91C1C] transition-colors">
-                TNE Home
-              </Link>
-              <span className="mx-2">/</span>
-              <Link href={section.href} className="hover:text-[#B91C1C] transition-colors">
-                {section.shortNavLabel}
-              </Link>
-              <span className="mx-2">/</span>
-              <span className="text-[#B91C1C] font-bold">{grade.name}</span>
-            </nav>
+    <div>
+      {/* Editorial Crimson Header Strip */}
+      <section className="tne-crimson-canvas py-12 sm:py-14 text-white">
+        <div className="tne-container">
+          <MotionReveal variant="up">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div>
+                <nav
+                  aria-label="Breadcrumb"
+                  className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/80 mb-4"
+                >
+                  <Link href="/" className="hover:text-white transition-colors">
+                    TNE Home
+                  </Link>
+                  <span className="mx-2">/</span>
+                  <Link href={section.href} className="hover:text-white transition-colors">
+                    {section.shortNavLabel}
+                  </Link>
+                  <span className="mx-2">/</span>
+                  <span className="text-white">{grade.name}</span>
+                </nav>
 
-            <span className="inline-flex items-center px-4 h-7 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[12px] font-extrabold tracking-wide">
-              GRADE {grade.paddedId}
-            </span>
+                <span className="inline-flex items-center px-3 h-7 rounded-none bg-white text-[#C41E2A] text-[10.5px] font-bold uppercase tracking-[0.14em]">
+                  Grade {grade.paddedId}
+                </span>
 
-            <h1 className="mt-3 text-[34px] sm:text-[42px] font-black text-[#111827] tracking-tight leading-tight">
-              {grade.name} English
-            </h1>
-            <p className="mt-2 text-[16px] text-[#4B5563] max-w-2xl">
-              {grade.description}
-            </p>
-          </div>
+                <h1 className="mt-3.5 font-display text-[34px] sm:text-[42px] font-extrabold tracking-tight leading-tight">
+                  {grade.name} English
+                </h1>
+                <p className="mt-2 font-editorial text-[16px] text-white/90 max-w-2xl leading-relaxed">
+                  {grade.description}
+                </p>
+              </div>
 
-          {/* Prev / Next Grade Tactile Pill Buttons */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Link href={prevHref} className="tne-btn-secondary tne-btn-sm whitespace-nowrap">
-              {prevLabel}
-            </Link>
-            <Link href={nextHref} className="tne-btn-soft tne-btn-sm whitespace-nowrap">
-              {nextLabel}
-            </Link>
-          </div>
+              {/* Prev / Next Grade 0px Square Buttons */}
+              <div className="flex items-center gap-3 shrink-0">
+                <Link href={prevHref} className="tne-btn-outline-white tne-btn-sm whitespace-nowrap">
+                  {prevLabel}
+                </Link>
+                <Link href={nextHref} className="tne-btn-white tne-btn-sm whitespace-nowrap">
+                  {nextLabel}
+                </Link>
+              </div>
+            </div>
+          </MotionReveal>
         </div>
-      </MotionReveal>
+      </section>
 
-      {/* Main Content: Left Class Files + Right Homework Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <MotionReveal variant="left" delay={60} className="lg:col-span-8">
-          <ClassFilesBrowser
+      <div className="tne-container py-12 sm:py-14">
+        {/* Main Content: Left Class Files + Right Homework Sidebar */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <MotionReveal variant="left" delay={60} className="lg:col-span-8">
+            <ClassFilesBrowser
+              gradeId={grade.id}
+              paddedId={grade.paddedId}
+              files={grade.files}
+              driveFolderUrl={grade.driveFolderUrl}
+            />
+          </MotionReveal>
+          <MotionReveal variant="right" delay={120} className="lg:col-span-4">
+            <HomeworkSidebar
+              gradeId={grade.id}
+              tasks={grade.tasks}
+              whatsappUrl={whatsappUrl}
+            />
+          </MotionReveal>
+        </div>
+
+        {/* Interactive Quiz Section */}
+        <MotionReveal variant="up" delay={140}>
+          <InteractiveQuiz
             gradeId={grade.id}
-            paddedId={grade.paddedId}
-            files={grade.files}
-            driveFolderUrl={grade.driveFolderUrl}
-          />
-        </MotionReveal>
-        <MotionReveal variant="right" delay={120} className="lg:col-span-4">
-          <HomeworkSidebar
-            gradeId={grade.id}
-            tasks={grade.tasks}
-            whatsappUrl={whatsappUrl}
+            questions={grade.quizQuestions}
+            googleFormUrl={grade.googleFormUrl}
+            defaultStudentName={session.fullName}
           />
         </MotionReveal>
       </div>
-
-      {/* Interactive Quiz Section */}
-      <MotionReveal variant="up" delay={150}>
-        <InteractiveQuiz
-          gradeId={grade.id}
-          questions={grade.quizQuestions}
-          googleFormUrl={grade.googleFormUrl}
-          defaultStudentName={session.fullName}
-        />
-      </MotionReveal>
     </div>
   );
 }

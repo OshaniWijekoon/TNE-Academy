@@ -22,27 +22,26 @@ export default async function TeacherPage() {
   if (session.role !== "teacher") {
     return (
       <div className="tne-container py-20 text-center">
-        <div className="max-w-md mx-auto tne-card">
-          <div className="h-2.5 bg-[#DC2626] border-b-2 border-[#111827]" />
+        <div className="max-w-md mx-auto tne-card border-t-[3px] border-t-[#C41E2A]">
           <div className="p-10">
-            <div className="w-14 h-14 rounded-2xl bg-[#FEF2F2] border-2 border-[#111827] shadow-[3px_3px_0_0_#111827] text-[#DC2626] flex items-center justify-center mx-auto mb-5">
+            <div className="w-14 h-14 rounded-none bg-[#FDF4F4] border border-[#EBC8CB] text-[#C41E2A] flex items-center justify-center mx-auto mb-5">
               <ShieldAlert className="w-7 h-7" aria-hidden="true" />
             </div>
-            <h1 className="text-[26px] font-black text-[#111827]">
+            <h1 className="font-display text-[26px] font-extrabold text-[#1C1917]">
               Teacher Access Only
             </h1>
-            <p className="mt-2.5 text-[14px] text-[#4B5563]">
+            <p className="mt-2.5 font-editorial text-[14.5px] text-[#57534E]">
               You are signed in as a student (<strong>{session.fullName}</strong>). This portal
               is reserved for TNE Academy teachers.
             </p>
-            <div className="mt-6 flex flex-col gap-3">
+            <div className="mt-7 flex flex-col gap-3">
               <Link
                 href={`/grade/${session.gradeId || 1}`}
-                className="tne-btn-primary w-full text-[14px]"
+                className="tne-btn-primary tne-btn-sm w-full"
               >
                 Go Back to Grade {session.gradeId || 1} →
               </Link>
-              <Link href="/" className="tne-btn-secondary w-full text-[14px]">
+              <Link href="/" className="tne-btn-secondary tne-btn-sm w-full">
                 Back to Home
               </Link>
             </div>

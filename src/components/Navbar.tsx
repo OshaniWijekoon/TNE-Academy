@@ -90,13 +90,11 @@ export default function Navbar({ initialUser }: NavbarProps) {
     setUser(initialUser);
   }, [initialUser]);
 
-  // Close menus on route navigation
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(false);
   }, [pathname]);
 
-  // Track scroll elevation and red progress bar
   useEffect(() => {
     const updateScroll = () => {
       const y = window.scrollY || 0;
@@ -118,7 +116,6 @@ export default function Navbar({ initialUser }: NavbarProps) {
     };
   }, [pathname]);
 
-  // Close dropdown on click outside or Escape
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -182,29 +179,27 @@ export default function Navbar({ initialUser }: NavbarProps) {
   return (
     <header
       ref={navRef}
-      className={`tne-top-nav tne-nav-slide sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-[box-shadow,border-color] duration-200 ${
-        scrolled
-          ? "border-b-2 border-[#111827] shadow-[0_6px_24px_-12px_rgba(17,24,39,0.18)]"
-          : "border-b border-[#111827]/12"
+      className={`tne-top-nav tne-nav-slide sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E6DFDB] transition-shadow duration-200 ${
+        scrolled ? "shadow-[0_10px_28px_-16px_rgba(28,25,23,0.16)]" : ""
       }`}
     >
-      <div className="tne-container h-16 flex items-center justify-between gap-4">
-        {/* Left: Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <span className="w-[44px] h-[36px] rounded-[10px] bg-[#DC2626] border-2 border-[#111827] shadow-[2.5px_2.5px_0_0_#111827] group-hover:-rotate-3 group-hover:scale-105 transition-transform duration-200 flex items-center justify-center text-white text-[15px] font-black tracking-[0.5px]">
+      <div className="tne-container h-[72px] flex items-center justify-between gap-4">
+        {/* Left: Sharp 0px Square Brand Mark */}
+        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+          <span className="w-[44px] h-[38px] rounded-none bg-[#C41E2A] group-hover:bg-[#991520] transition-colors flex items-center justify-center text-white text-[14px] font-extrabold tracking-[0.12em]">
             TNE
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="text-[15px] sm:text-[16px] font-black text-[#111827] tracking-tight group-hover:text-[#DC2626] transition-colors">
+            <span className="text-[15px] sm:text-[16px] font-extrabold text-[#1C1917] tracking-tight group-hover:text-[#C41E2A] transition-colors">
               TN English Academy
             </span>
-            <span className="hidden xl:block text-[10.5px] font-bold text-[#6B7280]">
-              Grades 1–11 Student Hub
+            <span className="hidden xl:block font-editorial italic text-[11.5px] text-[#57534E]">
+              Grades 1–11 Academy
             </span>
           </span>
         </Link>
 
-        {/* Center: Reference-Style Links with Animated Grade Dropdowns */}
+        {/* Center: Editorial Tracked Navigation Links with 0px Dropdowns */}
         <nav
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-6 xl:gap-7"
@@ -238,13 +233,13 @@ export default function Navbar({ initialUser }: NavbarProps) {
                   <span>{group.label}</span>
                   {!user && (
                     <Lock
-                      className="w-3 h-3 text-[#6B7280] shrink-0"
+                      className="w-3 h-3 text-[#78716C] shrink-0"
                       aria-hidden="true"
                     />
                   )}
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#DC2626]" : ""
+                      isOpen ? "rotate-180 text-[#C41E2A]" : ""
                     }`}
                     aria-hidden="true"
                   />
@@ -253,19 +248,19 @@ export default function Navbar({ initialUser }: NavbarProps) {
                 {isOpen && (
                   <div
                     role="menu"
-                    className="tne-dropdown-pop absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[272px] z-50"
+                    className="tne-dropdown-pop absolute left-1/2 -translate-x-1/2 top-full pt-3.5 w-[276px] z-50"
                   >
-                    <div className="rounded-2xl bg-white border-2 border-[#111827] shadow-[6px_6px_0_0_#111827] overflow-hidden">
-                      <div className="px-4 py-2.5 bg-[#FAFAFA] border-b-2 border-[#111827]/10 flex items-center justify-between">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-[#111827]">
+                    <div className="rounded-none bg-white border border-[#E6DFDB] border-t-2 border-t-[#C41E2A] shadow-[0_18px_40px_-14px_rgba(28,25,23,0.16)] overflow-hidden">
+                      <div className="px-4 py-2.5 bg-[#FBF8F6] border-b border-[#E6DFDB] flex items-center justify-between">
+                        <span className="font-editorial italic text-[13px] text-[#1C1917]">
                           {group.label}
                         </span>
-                        <span className="px-2 py-0.5 rounded-md bg-[#FEF2F2] border border-[#DC2626] text-[#DC2626] text-[10px] font-black">
+                        <span className="px-2 py-0.5 rounded-none bg-white border border-[#EBC8CB] text-[#C41E2A] text-[10px] font-bold uppercase tracking-[0.12em]">
                           {group.badge}
                         </span>
                       </div>
 
-                      <div className="p-2 space-y-1">
+                      <div className="p-1.5 divide-y divide-[#F2ECE9]">
                         {group.grades.map((grade) => {
                           const gHref = `/grade/${grade.id}`;
                           const gActive = pathname === gHref;
@@ -274,34 +269,34 @@ export default function Navbar({ initialUser }: NavbarProps) {
                               key={grade.id}
                               role="menuitem"
                               href={gHref}
-                              className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-all duration-150 ${
+                              className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-none transition-colors ${
                                 gActive
-                                  ? "bg-[#FEF2F2] border-[#DC2626] text-[#B91C1C]"
-                                  : "border-transparent hover:bg-[#FEF2F2] hover:border-[#111827] hover:translate-x-0.5 text-[#111827]"
+                                  ? "bg-[#FDF4F4] text-[#C41E2A]"
+                                  : "hover:bg-[#FBF8F6] text-[#1C1917] hover:text-[#C41E2A]"
                               }`}
                             >
-                              <span className="flex items-center gap-2.5 min-w-0">
+                              <span className="flex items-center gap-3 min-w-0">
                                 <span
-                                  className={`w-7 h-7 rounded-lg border-[1.5px] border-[#111827] text-[11px] font-black flex items-center justify-center shrink-0 ${
+                                  className={`w-7 h-7 rounded-none text-[10.5px] font-bold flex items-center justify-center shrink-0 ${
                                     grade.id >= 10
-                                      ? "bg-[#DC2626] text-white"
-                                      : "bg-[#111827] text-white"
+                                      ? "bg-[#C41E2A] text-white"
+                                      : "bg-[#FBF8F6] border border-[#E6DFDB] text-[#C41E2A]"
                                   }`}
                                 >
                                   G{grade.id}
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="block text-[13px] font-extrabold leading-tight">
+                                  <span className="block text-[12.5px] font-bold leading-tight">
                                     Grade {grade.id}
                                   </span>
-                                  <span className="block text-[11px] font-semibold text-[#6B7280] truncate">
+                                  <span className="block font-editorial italic text-[11.5px] text-[#57534E] truncate">
                                     {grade.title}
                                   </span>
                                 </span>
                               </span>
                               {!user && (
                                 <Lock
-                                  className="w-3 h-3 text-[#6B7280] shrink-0"
+                                  className="w-3 h-3 text-[#78716C] shrink-0"
                                   aria-hidden="true"
                                 />
                               )}
@@ -313,7 +308,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
                       <Link
                         role="menuitem"
                         href={group.hubHref}
-                        className="flex items-center justify-between px-4 py-2.5 bg-[#111827] hover:bg-[#DC2626] text-white text-[12px] font-extrabold transition-colors"
+                        className="flex items-center justify-between px-4 py-3 bg-[#C41E2A] hover:bg-[#991520] text-white text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
                       >
                         <span>{group.hubLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -333,19 +328,19 @@ export default function Navbar({ initialUser }: NavbarProps) {
           >
             <span>Timetable</span>
             {!user && (
-              <Lock className="w-3 h-3 text-[#6B7280] shrink-0" aria-hidden="true" />
+              <Lock className="w-3 h-3 text-[#78716C] shrink-0" aria-hidden="true" />
             )}
           </Link>
         </nav>
 
-        {/* Right: Reference-Style "Sign in" Text Link + Crisp Outlined Pill */}
+        {/* Right: Crisp Text Link + 0px Square Button */}
         <div className="hidden lg:flex items-center gap-5 shrink-0">
           {user ? (
             <>
               {user.role === "teacher" ? (
                 <Link
                   href="/teacher"
-                  className={`tne-nav-link text-[#DC2626] ${
+                  className={`tne-nav-link text-[#C41E2A] ${
                     pathname.startsWith("/teacher") ? "tne-nav-link-active" : ""
                   }`}
                 >
@@ -361,7 +356,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
                       : ""
                   }`}
                 >
-                  <BookOpen className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
+                  <BookOpen className="w-4 h-4 text-[#C41E2A] shrink-0" aria-hidden="true" />
                   <span>
                     {firstName} · G{user.gradeId || 1}
                   </span>
@@ -372,7 +367,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="tne-pill-cta"
+                className="tne-btn-secondary tne-btn-sm"
               >
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Log Out</span>
@@ -388,20 +383,20 @@ export default function Navbar({ initialUser }: NavbarProps) {
               >
                 Sign in
               </Link>
-              <Link href="/signup" className="tne-pill-cta">
+              <Link href="/signup" className="tne-btn-primary tne-btn-sm">
                 Join Free
               </Link>
             </>
           )}
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button (0px Square) */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="lg:hidden w-10 h-10 rounded-xl bg-white border-2 border-[#111827] shadow-[2.5px_2.5px_0_0_#111827] hover:bg-[#FEF2F2] active:translate-y-0.5 transition-all flex items-center justify-center text-[#111827] shrink-0"
+          className="lg:hidden w-10 h-10 rounded-none bg-white border border-[#1C1917] hover:bg-[#C41E2A] hover:border-[#C41E2A] hover:text-white transition-colors flex items-center justify-center text-[#1C1917] shrink-0"
         >
           {mobileOpen ? (
             <X className="w-5 h-5" aria-hidden="true" />
@@ -411,27 +406,27 @@ export default function Navbar({ initialUser }: NavbarProps) {
         </button>
       </div>
 
-      {/* Animated Mobile Navigation Drawer */}
+      {/* Mobile Drawer (0px Sharp Editorial) */}
       {mobileOpen && (
-        <div className="lg:hidden tne-dropdown-pop border-t-2 border-[#111827] bg-white shadow-[0_14px_30px_-10px_rgba(17,24,39,0.22)]">
-          <div className="tne-container py-4 space-y-4 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+        <div className="lg:hidden tne-dropdown-pop border-t border-[#E6DFDB] bg-white shadow-[0_18px_36px_-16px_rgba(28,25,23,0.18)]">
+          <div className="tne-container py-5 space-y-4 max-h-[calc(100vh-4.75rem)] overflow-y-auto">
             <div className="grid grid-cols-2 gap-2.5">
               <Link
                 href="/"
-                className={`rounded-xl border-2 border-[#111827] px-3.5 py-2.5 text-[13.5px] font-extrabold flex items-center justify-between ${
+                className={`rounded-none border px-3.5 py-2.5 text-[12px] font-bold uppercase tracking-[0.1em] flex items-center justify-between ${
                   pathname === "/"
-                    ? "bg-[#DC2626] text-white shadow-[2.5px_2.5px_0_0_#111827]"
-                    : "bg-white text-[#111827] hover:bg-[#FEF2F2]"
+                    ? "bg-[#C41E2A] border-[#C41E2A] text-white"
+                    : "bg-white border-[#E6DFDB] text-[#1C1917] hover:border-[#C41E2A]"
                 }`}
               >
                 <span>Home</span>
               </Link>
               <Link
                 href="/timetable"
-                className={`rounded-xl border-2 border-[#111827] px-3.5 py-2.5 text-[13.5px] font-extrabold flex items-center justify-between ${
+                className={`rounded-none border px-3.5 py-2.5 text-[12px] font-bold uppercase tracking-[0.1em] flex items-center justify-between ${
                   pathname === "/timetable"
-                    ? "bg-[#DC2626] text-white shadow-[2.5px_2.5px_0_0_#111827]"
-                    : "bg-white text-[#111827] hover:bg-[#FEF2F2]"
+                    ? "bg-[#C41E2A] border-[#C41E2A] text-white"
+                    : "bg-white border-[#E6DFDB] text-[#1C1917] hover:border-[#C41E2A]"
                 }`}
               >
                 <span>Timetable</span>
@@ -441,7 +436,6 @@ export default function Navbar({ initialUser }: NavbarProps) {
               </Link>
             </div>
 
-            {/* Section Hub Shortcuts */}
             <div className="grid grid-cols-3 gap-2">
               {GRADE_DROPDOWNS.map((group) => {
                 const active = group.match(pathname);
@@ -449,10 +443,10 @@ export default function Navbar({ initialUser }: NavbarProps) {
                   <Link
                     key={group.id}
                     href={group.hubHref}
-                    className={`rounded-xl border-2 border-[#111827] px-2.5 py-2 text-center text-[12px] font-extrabold ${
+                    className={`rounded-none border px-2.5 py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.08em] ${
                       active
-                        ? "bg-[#111827] text-white shadow-[2px_2px_0_0_#DC2626]"
-                        : "bg-[#FAFAFA] text-[#111827] hover:bg-[#FEF2F2]"
+                        ? "bg-[#1C1917] border-[#1C1917] text-white"
+                        : "bg-[#FBF8F6] border-[#E6DFDB] text-[#1C1917] hover:border-[#C41E2A]"
                     }`}
                   >
                     {group.label}
@@ -461,10 +455,9 @@ export default function Navbar({ initialUser }: NavbarProps) {
               })}
             </div>
 
-            {/* Grade 1–11 Quick Grid */}
             <div>
-              <p className="text-[11px] font-black uppercase tracking-wider text-[#6B7280] mb-2">
-                Jump to Grade {user ? "" : "· Sign in required"}
+              <p className="font-editorial italic text-[13px] text-[#57534E] mb-2">
+                Jump to Grade {user ? "" : "— sign in required"}
               </p>
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                 {Array.from({ length: 11 }, (_, idx) => idx + 1).map((g) => {
@@ -475,12 +468,12 @@ export default function Navbar({ initialUser }: NavbarProps) {
                     <Link
                       key={g}
                       href={gHref}
-                      className={`h-10 rounded-xl border-2 border-[#111827] text-[12.5px] font-black flex items-center justify-center transition-transform active:scale-95 ${
+                      className={`h-10 rounded-none border text-[12px] font-bold flex items-center justify-center transition-colors ${
                         active
-                          ? "bg-[#111827] text-white shadow-[2px_2px_0_0_#DC2626]"
+                          ? "bg-[#1C1917] border-[#1C1917] text-white"
                           : isOlevel
-                            ? "bg-[#DC2626] text-white"
-                            : "bg-white text-[#111827] hover:bg-[#FEF2F2]"
+                            ? "bg-[#C41E2A] border-[#C41E2A] text-white"
+                            : "bg-white border-[#E6DFDB] text-[#1C1917] hover:border-[#C41E2A] hover:text-[#C41E2A]"
                       }`}
                     >
                       G{g}
@@ -490,22 +483,18 @@ export default function Navbar({ initialUser }: NavbarProps) {
               </div>
             </div>
 
-            {/* Mobile Auth Actions */}
-            <div className="pt-3 border-t border-[#111827]/12 flex flex-wrap items-center gap-2.5">
+            <div className="pt-4 border-t border-[#E6DFDB] flex flex-wrap items-center gap-2.5">
               {user ? (
                 <>
                   {user.role === "teacher" ? (
-                    <Link
-                      href="/teacher"
-                      className="tne-btn-soft tne-btn-sm flex-1"
-                    >
+                    <Link href="/teacher" className="tne-btn-primary tne-btn-sm flex-1">
                       <GraduationCap className="w-4 h-4" aria-hidden="true" />
                       Teacher Portal
                     </Link>
                   ) : (
                     <Link
                       href={`/grade/${user.gradeId || 1}`}
-                      className="tne-btn-soft tne-btn-sm flex-1"
+                      className="tne-btn-primary tne-btn-sm flex-1"
                     >
                       <BookOpen className="w-4 h-4" aria-hidden="true" />
                       {firstName} · Grade {user.gradeId || 1}
@@ -515,7 +504,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
                     type="button"
                     onClick={handleLogout}
                     disabled={loggingOut}
-                    className="tne-pill-cta flex-1"
+                    className="tne-btn-secondary tne-btn-sm flex-1"
                   >
                     <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                     Log Out
@@ -526,7 +515,7 @@ export default function Navbar({ initialUser }: NavbarProps) {
                   <Link href="/login" className="tne-btn-secondary tne-btn-sm flex-1">
                     Sign in
                   </Link>
-                  <Link href="/signup" className="tne-pill-cta flex-1">
+                  <Link href="/signup" className="tne-btn-primary tne-btn-sm flex-1">
                     Join Free
                   </Link>
                 </>
@@ -536,13 +525,13 @@ export default function Navbar({ initialUser }: NavbarProps) {
         </div>
       )}
 
-      {/* Animated Red Scroll Progress Bar along bottom edge */}
+      {/* Minimal 2px Crimson Scroll Progress Bar */}
       <div
         aria-hidden="true"
-        className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-transparent pointer-events-none"
+        className="absolute left-0 right-0 bottom-0 h-[2px] bg-transparent pointer-events-none"
       >
         <div
-          className="h-full bg-[#DC2626] transition-[width] duration-100 ease-out"
+          className="h-full bg-[#C41E2A] transition-[width] duration-100 ease-out"
           style={{ width: `${scrollPct}%` }}
         />
       </div>

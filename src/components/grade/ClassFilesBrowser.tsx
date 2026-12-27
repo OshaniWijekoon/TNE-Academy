@@ -25,33 +25,31 @@ export default function ClassFilesBrowser({
     files[0];
 
   return (
-    <div className="tne-card flex flex-col">
+    <div className="tne-card border-t-[3px] border-t-[#C41E2A] flex flex-col">
       {/* Header */}
-      <div className="bg-[#F7F7F7] border-b-2 border-[#111827] px-6 sm:px-7 h-[64px] flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] border border-[#111827]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#111827]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />
-          </div>
-          <h2 className="text-[16px] font-black text-[#111827] truncate">
+      <div className="bg-[#FBF8F6] border-b border-[#E6DFDB] px-6 sm:px-7 py-5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-editorial italic text-[12.5px] text-[#C41E2A]">
+            Study Library
+          </p>
+          <h2 className="font-display text-[18px] font-extrabold text-[#1C1917] truncate">
             Class Files · Grade {paddedId}
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           {driveFolderUrl && (
             <a
               href={driveFolderUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 px-3 h-[30px] rounded-lg bg-white border-2 border-[#111827] text-[12px] font-extrabold text-[#111827] hover:bg-[#FEF2F2] hover:text-[#DC2626] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 h-8 rounded-none bg-white border border-[#1C1917] text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#1C1917] hover:bg-[#C41E2A] hover:border-[#C41E2A] hover:text-white transition-colors"
             >
               Open Drive
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           )}
-          <span className="inline-flex items-center px-3 h-[28px] rounded-lg bg-[#111827] text-white text-[11px] font-black">
+          <span className="inline-flex items-center px-3 h-7 rounded-none bg-[#C41E2A] text-white text-[10px] font-bold uppercase tracking-[0.14em]">
             Auto-Synced
           </span>
         </div>
@@ -64,28 +62,31 @@ export default function ClassFilesBrowser({
           const isOpen = openFolder === folder.key;
 
           return (
-            <div key={folder.key} className="rounded-2xl bg-[#FAFAFA] border border-[#EFE3E3] overflow-hidden">
+            <div
+              key={folder.key}
+              className="rounded-none bg-[#FBF8F6] border border-[#E6DFDB] overflow-hidden"
+            >
               <button
                 type="button"
                 onClick={() => setOpenFolder(isOpen ? null : folder.key)}
                 aria-expanded={isOpen}
-                className="w-full min-h-[62px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#FEF2F2]/60 transition-colors"
+                className="w-full min-h-[64px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#FDF4F4] transition-colors cursor-pointer"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="w-[34px] h-[34px] rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[13px] font-black flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-4 min-w-0">
+                  <span className="w-9 h-9 rounded-none bg-white border border-[#EBC8CB] text-[#C41E2A] text-[12px] font-extrabold flex items-center justify-center shrink-0">
                     {folder.number}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[15px] font-extrabold text-[#111827] truncate">
+                    <p className="font-display text-[14.5px] font-bold text-[#1C1917] truncate">
                       {folder.label}
                     </p>
-                    <p className="text-[11.5px] font-semibold text-[#6B7280]">
+                    <p className="font-editorial italic text-[12.5px] text-[#57534E]">
                       {folderFiles.length} {folderFiles.length === 1 ? "item" : "items"}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1 text-[13px] font-extrabold text-[#B91C1C] shrink-0">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#C41E2A] shrink-0">
                   {isOpen ? (
                     <>
                       Hide
@@ -98,9 +99,9 @@ export default function ClassFilesBrowser({
               </button>
 
               {isOpen && (
-                <div className="tne-accordion-open border-t border-[#EFE3E3] bg-white px-4 py-3 space-y-2.5">
+                <div className="tne-accordion-open border-t border-[#E6DFDB] bg-white px-4 py-3.5 space-y-2.5">
                   {folderFiles.length === 0 ? (
-                    <p className="text-[13px] text-[#6B7280] py-2">
+                    <p className="font-editorial italic text-[13.5px] text-[#57534E] py-2">
                       No files uploaded to this folder yet. Check back after class!
                     </p>
                   ) : (
@@ -109,19 +110,21 @@ export default function ClassFilesBrowser({
                       return (
                         <div
                           key={file.id}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-2.5 px-3.5 rounded-2xl bg-[#FAFAFA] border border-[#EFE3E3]"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 px-4 rounded-none bg-[#FBF8F6] border border-[#E6DFDB]"
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="flex items-center gap-3 min-w-0">
                             <FileText
-                              className="w-4 h-4 text-[#B91C1C] shrink-0"
+                              className="w-4 h-4 text-[#C41E2A] shrink-0"
                               aria-hidden="true"
                             />
                             <div className="min-w-0">
-                              <p className="text-[13px] font-bold text-[#111827] truncate">
+                              <p className="text-[13.5px] font-bold text-[#1C1917] truncate">
                                 {file.title}
                               </p>
                               {file.sizeLabel && (
-                                <p className="text-[11px] text-[#6B7280]">{file.sizeLabel}</p>
+                                <p className="font-editorial italic text-[11.5px] text-[#57534E]">
+                                  {file.sizeLabel}
+                                </p>
                               )}
                             </div>
                           </div>
@@ -157,17 +160,17 @@ export default function ClassFilesBrowser({
 
         {/* Featured Weekly Worksheet Row */}
         {featuredFile && (
-          <div className="rounded-2xl bg-[#FFF8F8] border-2 border-[#FECACA] min-h-[66px] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="min-w-0 flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-white border border-[#FECACA] text-[#B91C1C] flex items-center justify-center shrink-0">
+          <div className="rounded-none bg-[#FDF4F4] border border-[#EBC8CB] border-l-[3px] border-l-[#C41E2A] min-h-[70px] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+            <div className="min-w-0 flex items-center gap-3.5">
+              <span className="w-9 h-9 rounded-none bg-white border border-[#EBC8CB] text-[#C41E2A] flex items-center justify-center shrink-0">
                 <FileText className="w-4 h-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-[14px] font-extrabold text-[#111827] truncate">
+                <p className="font-display text-[14px] font-bold text-[#1C1917] truncate">
                   {featuredFile.title}
                 </p>
                 {featuredFile.sizeLabel && (
-                  <p className="text-[11px] font-semibold text-[#6B7280]">
+                  <p className="font-editorial italic text-[12px] text-[#57534E]">
                     Featured Worksheet · {featuredFile.sizeLabel}
                   </p>
                 )}
@@ -187,7 +190,7 @@ export default function ClassFilesBrowser({
           </div>
         )}
 
-        <p className="pt-2 text-[12px] text-[#6B7280]">
+        <p className="pt-2 font-editorial italic text-[12.5px] text-[#57534E]">
           Files sync automatically when your teacher uploads notes or updates Google Drive links in
           the Teacher Portal.
         </p>

@@ -25,9 +25,9 @@ export default async function SignupPage({
   const initialRole = params.role === "teacher" ? "teacher" : "student";
 
   return (
-    <div className="relative py-10 sm:py-14 overflow-hidden">
-      <CreativeBackdrop />
-      <div className="tne-container relative max-w-[1120px]">
+    <div className="relative bg-[#FBF8F6] py-12 sm:py-16 overflow-hidden">
+      <CreativeBackdrop variant="light" />
+      <div className="tne-container relative z-10 max-w-[1120px]">
         <MotionReveal variant="scale">
           <SignupForm initialRole={initialRole} />
         </MotionReveal>
